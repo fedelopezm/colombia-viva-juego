@@ -41,3 +41,6 @@
 
 ## Introducción interactiva de capítulo (2026-12-21)
 - Capítulo 1 abre con 5 escenas cortas y tocables (poco texto, letra grande, palabra nueva por escena, saltar/atrás/siguiente). Regla para todos los capítulos en docs/introducciones.md.
+
+## Galería con ilustraciones detalladas (2026-12-21)
+- Ejemplo nuevo estilo: Simón Bolívar ilustrado con detalle (caballo blanco, sable, uniforme azul con charreteras doradas y banda roja) en la ficha de personajes, en vez del retrato pixelado. El juego en sí sigue en pixel art.
