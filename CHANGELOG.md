@@ -38,3 +38,6 @@
 
 ## Lote B de personajes (2026-12-21)
 - Manuela Beltrán, Mutis, Camilo Torres, Manuela Sáenz y Córdova con pixel art y biografía. Avance: 19/61.
+
+## Introducción interactiva de capítulo (2026-12-21)
+- Capítulo 1 abre con 5 escenas cortas y tocables (poco texto, letra grande, palabra nueva por escena, saltar/atrás/siguiente). Regla para todos los capítulos en docs/introducciones.md.

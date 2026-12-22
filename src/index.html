@@ -19,6 +19,16 @@ button:active{background:#2e7d4f;color:#ffffff}
 .menu h2{margin:2px 0 4px;font-size:26px}.menu p{margin:4px 0 12px;font-size:14px}
 .menu .opts{display:grid;gap:9px;max-width:340px;margin:0 auto}.menu button{font-size:16px;padding:13px}
 .menu .start{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
+.intro{position:absolute;inset:44px 14px 120px;background:linear-gradient(180deg,#bfe6f7,#eaf7dc);color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:7;display:none;overflow:auto}
+.intro h3{margin:0;font-size:15px;color:#2e7d4f;letter-spacing:1px}
+.intro .scene{font-size:84px;line-height:1.25;margin:6px 0;cursor:pointer;transition:transform .15s}
+.intro .scene:active{transform:scale(1.15) rotate(-3deg)}
+.intro h2{margin:2px 0 6px;font-size:24px}
+.intro p{font-size:18px;line-height:1.45;margin:0 auto 10px;max-width:420px}
+.intro .word{display:inline-block;background:#fff;border:2px dashed #2e7d4f;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:12px}
+.intro .dots{font-size:15px;letter-spacing:4px;margin:4px 0 12px}
+.intro .row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.intro .next{background:#2e7d4f;color:#fff;border-color:#2e7d4f;font-size:17px;padding:13px 22px}
 </style>
 <div class="wrap">
 <div class="hud"><span id="lives">❤️❤️❤️</span><span id="obj">📜 Misión: habla con la abuela 👵</span><span><button id="bquests">📜</button> <button id="bgloss">🏆</button> <button id="bpeople">👥</button> <button id="bobjects">🏺</button> <button id="home">🏠</button></span></div>
@@ -26,6 +36,7 @@ button:active{background:#2e7d4f;color:#ffffff}
 <div class="panel" id="panel"><h3 id="pt"></h3><canvas id="pc" width="168" height="168" style="display:none;margin:0 auto 10px;image-rendering:pixelated;border-radius:12px"></canvas><p id="pb"></p><div class="opts" id="po"></div></div>
 <div class="menu" id="menu"><h2>🇨🇴 Colombia Viva</h2><p><b>Aventura Pixel</b> · Explora el mapa, cumple misiones y desbloquea el glosario</p><div class="opts">
 <button class="start" id="m-start">▶ Comenzar · Capítulo 1</button>
+<button id="m-intro">📖 Introducción del capítulo</button>
 <button id="m-info">ℹ️ Información del juego</button>
 <button id="m-how">🎮 Cómo jugar e interacciones</button>
 <button id="m-quests">📜 Misiones del capítulo</button>
@@ -34,6 +45,7 @@ button:active{background:#2e7d4f;color:#ffffff}
 <button id="m-objects">🏺 Objetos históricos</button>
 <button id="m-chapters">📚 Capítulos</button>
 </div><p style="font-size:12px;color:#5c6b5c;margin-top:12px">Capítulo 1: Los pueblos indígenas 🌱 · 3 vidas ❤️❤️❤️</p></div>
+<div class="intro" id="intro"><h3 id="i-chapter"></h3><div class="scene" id="i-scene"></div><h2 id="i-title"></h2><p id="i-text"></p><div><span class="word" id="i-word"></span></div><div class="dots" id="i-dots"></div><div class="row"><button id="i-back">⬅ Atrás</button><button id="i-skip">Saltar ⏭</button><button class="next" id="i-next">Siguiente ➡</button></div></div>
 <div class="btns"><div class="dpad"><button class="u" id="bu">⬆</button><button class="l" id="bl">⬅</button><button class="d" id="bd">⬇</button><button class="r" id="br">➡</button></div><button class="abtn" id="ba">A<br><span style="font-size:11px">Hablar</span></button></div>
 <div class="note">Flechas o WASD para caminar por el mapa · E o botón A para hablar e interactuar · 📜 misiones · 🏆 glosario y trofeos</div>
 </div>
@@ -177,13 +189,39 @@ hold('bu','up');hold('bd','down');hold('bl','left');hold('br','right');
 document.getElementById('ba').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();interact();});
 const menu=document.getElementById('menu');
+
+const INTROS={1:{title:'CAPÍTULO 1 · LOS PUEBLOS INDÍGENAS',slides:[
+{scene:'🌎⛰️🌊',t:'Hace mucho, mucho tiempo…',p:'En las montañas, ríos y mares de lo que hoy es Colombia vivían muchos pueblos indígenas.',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: indígena = que nació en esta tierra.'},
+{scene:'🛖👵🌅',t:'Vivían en aldeas',p:'Sus casas se llamaban bohíos: paredes de bahareque y techo de paja, cerca del agua.',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: bohío = casa indígena de paja.'},
+{scene:'🌽🥔🍠',t:'Cultivaban su comida',p:'En la chagra sembraban maíz, papa y yuca. ¡El maíz era su alimento favorito!',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: chagra = la huerta donde siembran.'},
+{scene:'🧂🔁🧶',t:'Intercambiaban sin dinero',p:'No usaban monedas: cambiaban sal por mantas, oro por comida. Eso es el trueque.',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: trueque = cambiar una cosa por otra.'},
+{scene:'⭐❤️❤️❤️',t:'¡Tu aventura comienza!',p:'Ayuda en la aldea, cumple 5 misiones y responde las preguntas del sabio. Tienes 3 corazones.',w:'👆 Toca para descubrir',r:'🏆 Cada misión te da una estrella y palabras para tu glosario.'}]}};
+let introChapter=1,introI=0,introDone=null;
+function renderIntro(){const it=INTROS[introChapter],sl=it.slides[introI];
+ document.getElementById('i-chapter').textContent=it.title;
+ document.getElementById('i-scene').textContent=sl.scene;
+ document.getElementById('i-title').textContent=sl.t;
+ document.getElementById('i-text').textContent=sl.p;
+ const w=document.getElementById('i-word');w.textContent=sl.w;w.onclick=()=>{w.textContent=sl.r;};
+ document.getElementById('i-scene').onclick=()=>{w.textContent=sl.r;};
+ document.getElementById('i-dots').textContent=it.slides.map((_,i)=>i===introI?'🟢':'⚪').join('');
+ document.getElementById('i-back').style.visibility=introI?'visible':'hidden';
+ document.getElementById('i-next').textContent=introI===it.slides.length-1?'🎮 ¡A jugar!':'Siguiente ➡';}
+function showIntro(chapter,done){introChapter=chapter;introI=0;introDone=done||null;paused=true;
+ document.getElementById('menu').style.display='none';document.getElementById('panel').style.display='none';
+ document.getElementById('intro').style.display='block';renderIntro();}
+function endIntro(){document.getElementById('intro').style.display='none';if(introDone)introDone();else openMenu();}
+document.getElementById('i-next').onclick=()=>{const n=INTROS[introChapter].slides.length;if(introI<n-1){introI++;renderIntro();}else endIntro();};
+document.getElementById('i-back').onclick=()=>{if(introI>0){introI--;renderIntro();}};
+document.getElementById('i-skip').onclick=endIntro;
 function openMenu(){paused=true;menu.style.display='block';document.getElementById('panel').style.display='none';}
 document.getElementById('home').onclick=openMenu;
 document.getElementById('bquests').onclick=()=>questLog(false);
 document.getElementById('bgloss').onclick=()=>glossLog(false);
 document.getElementById('bpeople').onclick=()=>gallery('people',false);
 document.getElementById('bobjects').onclick=()=>gallery('objects',false);
-document.getElementById('m-start').onclick=()=>{menu.style.display='none';paused=false;};
+document.getElementById('m-start').onclick=()=>showIntro(1,()=>{paused=false;});
+document.getElementById('m-intro').onclick=()=>showIntro(1,null);
 document.getElementById('m-quests').onclick=()=>questLog(true);
 document.getElementById('m-gloss').onclick=()=>glossLog(true);
 document.getElementById('m-people').onclick=()=>gallery('people',true);

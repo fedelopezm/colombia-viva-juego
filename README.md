@@ -22,6 +22,7 @@ El jugador viaja por las épocas de Colombia: pueblos indígenas, conquista, col
 - [Capítulos](docs/CAPITULOS.md) — la historia completa por capítulos.
 - [Diseño del Capítulo 1](docs/capitulo-01.md) — contenido educativo y preguntas.
 - [Fuentes](docs/fuentes.md) — referencias históricas.
+- [Introducciones de capítulo](docs/introducciones.md) — cómo se cuenta la historia a los niños, escena a escena.
 - [To-do de personajes](docs/PERSONAJES-TODO.md) — 61 personajes por crear en pixel art con su descripción (19 listos).
 
 ## Principios
