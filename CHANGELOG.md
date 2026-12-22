@@ -18,3 +18,11 @@
 ## Personajes y objetos históricos (2026-12-21)
 - Nueva sección 👥 Personajes históricos con 9 biografías (pueblos indígenas, Bolívar, Policarpa, Nariño, Santander).
 - Nueva sección 🏺 Objetos históricos con 9 fichas (Balsa Muisca, Poporo Quimbaya, sombrero vueltiao, murallas de Cartagena…).
+
+## Fix — Misiones en cualquier orden (2026-12-21)
+- Si recoges maíz, papa y yuca antes de hablar con la abuela, la misión de la cosecha se completa sola al llegar a ella (antes podía quedar trabada).
+- Si además ya sembraste las 3 parcelas, avanzas directo a la misión del trueque.
+
+## Fix — Personajes visibles + retratos 2D (2026-12-21)
+- Corregido bug: el menú tapaba el panel de personajes/objetos.
+- Retratos pixel art 2D para los 9 personajes históricos.
