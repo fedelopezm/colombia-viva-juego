@@ -35,3 +35,6 @@
 
 ## Lote A de personajes (2026-12-21)
 - Tisquesusa, La Gaitana, Bachué, Bochica y Gonzalo Jiménez de Quesada con pixel art y biografía. Avance: 14/61.
+
+## Lote B de personajes (2026-12-21)
+- Manuela Beltrán, Mutis, Camilo Torres, Manuela Sáenz y Córdova con pixel art y biografía. Avance: 19/61.

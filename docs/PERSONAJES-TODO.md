@@ -3,7 +3,7 @@
 Lista maestra para ir creando, personaje a personaje, su **pixel art 2D** y su **descripción/biografía** en la sección 👥 del juego.
 Formato: `- [ ] Nombre — pixel art ⬜ · descripción ⬜` · Cuando ambos estén en el juego se marca `[x]` con ✅✅.
 
-**Avance: 14 de 61 personajes completos.**
+**Avance: 19 de 61 personajes completos.**
 
 ## Capítulo 1 — Pueblos indígenas
 - [x] Los muiscas — pixel art ✅ · descripción ✅
@@ -36,10 +36,10 @@ Formato: `- [ ] Nombre — pixel art ⬜ · descripción ⬜` · Cuando ambos es
 - [ ] Juan de Castellanos (cronista) — pixel art ⬜ · descripción ⬜
 
 ## Capítulo 3 — La Colonia y la ciencia
-- [ ] José Celestino Mutis (Expedición Botánica) — pixel art ⬜ · descripción ⬜
+- [x] José Celestino Mutis (Expedición Botánica) — pixel art ✅ · descripción ✅
 - [ ] Francisco José de Caldas (científico) — pixel art ⬜ · descripción ⬜
 - [ ] Jorge Tadeo Lozano — pixel art ⬜ · descripción ⬜
-- [ ] Manuela Beltrán (Comuneros, 1781) — pixel art ⬜ · descripción ⬜
+- [x] Manuela Beltrán (Comuneros, 1781) — pixel art ✅ · descripción ✅
 - [ ] José Antonio Galán (Comuneros) — pixel art ⬜ · descripción ⬜
 
 ## Capítulo 4 — Independencia
@@ -47,11 +47,11 @@ Formato: `- [ ] Nombre — pixel art ⬜ · descripción ⬜` · Cuando ambos es
 - [x] Policarpa Salavarrieta — pixel art ✅ · descripción ✅
 - [x] Antonio Nariño — pixel art ✅ · descripción ✅
 - [x] Francisco de Paula Santander — pixel art ✅ · descripción ✅
-- [ ] Camilo Torres Tenorio — pixel art ⬜ · descripción ⬜
+- [x] Camilo Torres Tenorio — pixel art ✅ · descripción ✅
 - [ ] José Acevedo y Gómez — pixel art ⬜ · descripción ⬜
-- [ ] Manuela Sáenz — pixel art ⬜ · descripción ⬜
+- [x] Manuela Sáenz — pixel art ✅ · descripción ✅
 - [ ] Antonia Santos — pixel art ⬜ · descripción ⬜
-- [ ] José María Córdova — pixel art ⬜ · descripción ⬜
+- [x] José María Córdova — pixel art ✅ · descripción ✅
 - [ ] Atanasio Girardot — pixel art ⬜ · descripción ⬜
 - [ ] Antonio Ricaurte — pixel art ⬜ · descripción ⬜
 - [ ] Antonio José de Sucre — pixel art ⬜ · descripción ⬜
