@@ -49,3 +49,6 @@
 
 ## Galería completa en pixel art detallado (2026-12-21)
 - Los 19 personajes de la galería con ilustración pixel art detallada (caballos, trajes, paisajes). Build reproducible con src/build.py.
+
+## Landing page (2026-12-21)
+- Presentación del juego con Tailwind CSS y diseño flat moderno: hero con Bolívar, características, capítulos, personajes y cómo jugar (landing.html).

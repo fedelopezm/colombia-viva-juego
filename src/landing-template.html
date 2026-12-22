@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colombia Viva — Aventura Pixel | Juego educativo de historia de Colombia</title>
+<meta name="description" content="Colombia Viva es un juego pixel art para que los niños aprendan la historia de Colombia explorando, cumpliendo misiones y conociendo a sus personajes históricos.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#17263B', paper:'#FFF9EC', verde:'#2E7D4F', verdeosc:'#1F5C39', amarillo:'#FFC93C', azul:'#1D4E9E', rojo:'#D64545', crema:'#FFF3D6' },
+  fontFamily: { display:['"Trebuchet MS"','system-ui','sans-serif'] },
+  boxShadow: { flat:'0 6px 0 rgba(23,38,59,.15)' }
+}}}
+</script>
+<style>html{scroll-behavior:smooth}.pixel{image-rendering:pixelated}</style>
+</head>
+<body class="bg-paper text-ink font-display antialiased">
+
+<!-- Barra tricolor -->
+<div class="flex h-2"><div class="flex-[2] bg-amarillo"></div><div class="flex-1 bg-azul"></div><div class="flex-1 bg-rojo"></div></div>
+
+<!-- Nav -->
+<header class="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between">
+  <a href="#" class="flex items-center gap-2 font-black text-xl tracking-tight">
+    <span class="bg-verde text-white w-10 h-10 grid place-items-center rounded-xl text-lg shadow-flat">🇨🇴</span>
+    Colombia&nbsp;Viva
+  </a>
+  <nav class="hidden md:flex gap-7 font-bold text-sm">
+    <a href="#juego" class="hover:text-verde">El juego</a>
+    <a href="#capitulos" class="hover:text-verde">Capítulos</a>
+    <a href="#personajes" class="hover:text-verde">Personajes</a>
+    <a href="#como" class="hover:text-verde">Cómo jugar</a>
+  </nav>
+  <a href="index.html" class="bg-rojo text-white font-black px-5 py-2.5 rounded-full shadow-flat hover:-translate-y-0.5 transition">▶ Jugar gratis</a>
+</header>
+
+<!-- Hero -->
+<section class="max-w-6xl mx-auto px-5 pt-8 pb-16 grid md:grid-cols-2 gap-12 items-center">
+  <div>
+    <span class="inline-block bg-crema border-2 border-amarillo font-black text-xs tracking-widest px-3 py-1.5 rounded-full">🎮 JUEGO EDUCATIVO · PIXEL ART · PARA NIÑOS</span>
+    <h1 class="text-5xl md:text-6xl font-black leading-[1.02] mt-5">La historia de Colombia, <span class="text-verde">jugando</span> una aventura.</h1>
+    <p class="text-lg text-ink/70 mt-5 leading-relaxed">Explora aldeas indígenas, cumple misiones, desbloquea palabras en tu glosario y conoce a Bolívar, Policarpa, La Gaitana y muchos más. Sin muros de texto: historias cortas, imágenes grandes y mucha exploración.</p>
+    <div class="flex flex-wrap gap-3 mt-8">
+      <a href="index.html" class="bg-verde text-white font-black text-lg px-7 py-3.5 rounded-2xl shadow-flat hover:-translate-y-0.5 transition">▶ Comenzar el Capítulo 1</a>
+      <a href="#personajes" class="bg-white border-2 border-ink/10 font-black text-lg px-7 py-3.5 rounded-2xl shadow-flat hover:-translate-y-0.5 transition">👥 Ver personajes</a>
+    </div>
+    <div class="flex gap-8 mt-10">
+      <div><p class="text-3xl font-black text-verde">6</p><p class="text-sm font-bold text-ink/60">capítulos</p></div>
+      <div><p class="text-3xl font-black text-azul">61</p><p class="text-sm font-bold text-ink/60">personajes</p></div>
+      <div><p class="text-3xl font-black text-rojo">❤️❤️❤️</p><p class="text-sm font-bold text-ink/60">3 vidas por capítulo</p></div>
+    </div>
+  </div>
+  <div class="relative">
+    <div class="absolute -inset-3 bg-amarillo rounded-[2rem] rotate-2"></div>
+    <img src="__IMG_simon-bolivar__" alt="Simón Bolívar en pixel art detallado a caballo" class="pixel relative w-full rounded-[2rem] border-4 border-ink shadow-flat">
+    <span class="absolute -bottom-4 left-6 bg-white font-black px-4 py-2 rounded-full shadow-flat border-2 border-ink/10">⚔️ Simón Bolívar, el Libertador</span>
+  </div>
+</section>
+
+<!-- Características -->
+<section id="juego" class="bg-white border-y-4 border-ink/5">
+  <div class="max-w-6xl mx-auto px-5 py-16">
+    <h2 class="text-4xl font-black text-center">Aprender se siente como <span class="text-verde">explorar</span></h2>
+    <p class="text-center text-ink/60 font-semibold mt-3 max-w-xl mx-auto">Cada mecánica enseña algo real de la historia de Colombia.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <article class="bg-paper rounded-3xl p-6 shadow-flat"><p class="text-4xl">🗺️</p><h3 class="font-black text-lg mt-3">Mapa de aventura</h3><p class="text-ink/65 mt-1.5 leading-relaxed">Un mundo abierto estilo Zelda: camina, habla con personajes y sigue el ❗ de tu misión.</p></article>
+      <article class="bg-paper rounded-3xl p-6 shadow-flat"><p class="text-4xl">📖</p><h3 class="font-black text-lg mt-3">Historias cortitas</h3><p class="text-ink/65 mt-1.5 leading-relaxed">Cada capítulo abre con 5 escenas ilustradas y palabras nuevas para descubrir tocando.</p></article>
+      <article class="bg-paper rounded-3xl p-6 shadow-flat"><p class="text-4xl">🏆</p><h3 class="font-black text-lg mt-3">Glosario y trofeos</h3><p class="text-ink/65 mt-1.5 leading-relaxed">Desbloquea palabras como <em>bohío</em>, <em>chagra</em> y <em>trueque</em>, y gana una estrella por misión.</p></article>
+      <article class="bg-paper rounded-3xl p-6 shadow-flat"><p class="text-4xl">🧠</p><h3 class="font-black text-lg mt-3">Preguntas del sabio</h3><p class="text-ink/65 mt-1.5 leading-relaxed">Al final de cada capítulo respondes preguntas con 3 corazones. ¡Piensa bien!</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Capítulos -->
+<section id="capitulos" class="max-w-6xl mx-auto px-5 py-16">
+  <h2 class="text-4xl font-black">Un viaje por <span class="text-azul">6 capítulos</span></h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+    <article class="bg-verde text-white rounded-3xl p-6 shadow-flat"><p class="text-4xl">🌱</p><h3 class="font-black text-xl mt-3">1. Pueblos indígenas</h3><p class="text-white/85 mt-1.5">Cómo vivían, qué comían y cómo cultivaban muiscas, taironas, zenúes y quimbayas.</p><span class="inline-block mt-4 bg-white text-verdeosc font-black text-xs px-3 py-1.5 rounded-full">▶ JUGABLE AHORA</span></article>
+    <article class="bg-white rounded-3xl p-6 shadow-flat"><p class="text-4xl">⛵</p><h3 class="font-black text-xl mt-3">2. Llegada de los españoles</h3><p class="text-ink/65 mt-1.5">El encuentro de dos mundos y la resistencia de Tisquesusa y La Gaitana.</p><span class="inline-block mt-4 bg-crema font-black text-xs px-3 py-1.5 rounded-full">PRONTO</span></article>
+    <article class="bg-white rounded-3xl p-6 shadow-flat"><p class="text-4xl">🏰</p><h3 class="font-black text-xl mt-3">3. La Colonia</h3><p class="text-ink/65 mt-1.5">Ciudades, mercados, las murallas de Cartagena y la ciencia de Mutis.</p><span class="inline-block mt-4 bg-crema font-black text-xs px-3 py-1.5 rounded-full">PRONTO</span></article>
+    <article class="bg-white rounded-3xl p-6 shadow-flat"><p class="text-4xl">⚔️</p><h3 class="font-black text-xl mt-3">4. Independencia</h3><p class="text-ink/65 mt-1.5">El 20 de julio, Policarpa, Bolívar y la Batalla de Boyacá.</p><span class="inline-block mt-4 bg-crema font-black text-xs px-3 py-1.5 rounded-full">PRONTO</span></article>
+    <article class="bg-white rounded-3xl p-6 shadow-flat"><p class="text-4xl">🚂</p><h3 class="font-black text-xl mt-3">5. La República</h3><p class="text-ink/65 mt-1.5">Nace Colombia: café, ferrocarriles y los símbolos patrios.</p><span class="inline-block mt-4 bg-crema font-black text-xs px-3 py-1.5 rounded-full">PRONTO</span></article>
+    <article class="bg-white rounded-3xl p-6 shadow-flat"><p class="text-4xl">🇨🇴</p><h3 class="font-black text-xl mt-3">6. Colombia hoy</h3><p class="text-ink/65 mt-1.5">Regiones, diversidad y cómo cuidar nuestro patrimonio.</p><span class="inline-block mt-4 bg-crema font-black text-xs px-3 py-1.5 rounded-full">PRONTO</span></article>
+  </div>
+</section>
+
+<!-- Personajes -->
+<section id="personajes" class="bg-ink text-white">
+  <div class="max-w-6xl mx-auto px-5 py-16">
+    <h2 class="text-4xl font-black">Conoce a los <span class="text-amarillo">personajes</span></h2>
+    <p class="text-white/70 font-semibold mt-3 max-w-xl">61 personajes históricos en pixel art detallado, cada uno con su biografía para niños. Estos ya están en el juego:</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_tisquesusa__" alt="Tisquesusa" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>👑 Tisquesusa</b><p class="text-white/65 text-sm">Último zipa de Bacatá</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_gaitana__" alt="La Gaitana" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>🔥 La Gaitana</b><p class="text-white/65 text-sm">Heroína de la resistencia</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_policarpa__" alt="Policarpa Salavarrieta" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>🌺 Policarpa</b><p class="text-white/65 text-sm">Heroína de la independencia</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_manuela-saenz__" alt="Manuela Sáenz" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>🎖️ Manuela Sáenz</b><p class="text-white/65 text-sm">Libertadora del Libertador</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_bachue__" alt="Bachué" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>🌊 Bachué</b><p class="text-white/65 text-sm">Madre mítica muisca</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_mutis__" alt="José Celestino Mutis" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>🌿 Mutis</b><p class="text-white/65 text-sm">Expedición Botánica</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_beltran__" alt="Manuela Beltrán" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>📣 Manuela Beltrán</b><p class="text-white/65 text-sm">Heroína de los Comuneros</p></figcaption></figure>
+      <figure class="bg-white/10 rounded-3xl overflow-hidden shadow-flat"><img src="__IMG_cordova__" alt="José María Córdova" class="pixel w-full aspect-square object-cover"><figcaption class="p-4"><b>⭐ Córdova</b><p class="text-white/65 text-sm">El joven general</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Cómo jugar -->
+<section id="como" class="max-w-6xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-12 items-center">
+  <div>
+    <h2 class="text-4xl font-black">Fácil de jugar, <span class="text-rojo">en cualquier pantalla</span></h2>
+    <ul class="mt-7 space-y-4 font-semibold text-ink/75 text-lg">
+      <li>⬆⬇⬅➡ &nbsp;Camina con las flechas, WASD o el control táctil.</li>
+      <li>🅰️ &nbsp;Botón A o tecla E para hablar, sembrar y recoger.</li>
+      <li>❗ &nbsp;Sigue el marcador amarillo hasta tu misión.</li>
+      <li>📱 &nbsp;Funciona en el navegador del celular o el PC, sin instalar nada.</li>
+    </ul>
+  </div>
+  <div class="bg-crema rounded-[2rem] p-8 shadow-flat">
+    <p class="text-5xl">🌽</p>
+    <h3 class="font-black text-2xl mt-4">Primera misión: la cosecha</h3>
+    <p class="text-ink/70 font-semibold mt-2 leading-relaxed">Habla con la abuela, recoge maíz, papa y yuca en la chagra, siembra, haz trueque con sal… y prepárate para las preguntas del sabio.</p>
+    <a href="index.html" class="inline-block mt-6 bg-verde text-white font-black px-6 py-3 rounded-2xl shadow-flat hover:-translate-y-0.5 transition">▶ Empezar ahora</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-6xl mx-auto px-5 pb-16">
+  <div class="bg-verde text-white rounded-[2rem] p-10 md:p-14 text-center shadow-flat">
+    <p class="text-5xl">🇨🇴</p>
+    <h2 class="text-4xl md:text-5xl font-black mt-4">¿Listo para la aventura?</h2>
+    <p class="text-white/85 font-semibold text-lg mt-3">El Capítulo 1 ya se puede jugar. Gratis, en el navegador.</p>
+    <a href="index.html" class="inline-block mt-8 bg-amarillo text-ink font-black text-lg px-8 py-4 rounded-2xl shadow-flat hover:-translate-y-0.5 transition">▶ Jugar Colombia Viva</a>
+  </div>
+</section>
+
+<footer class="border-t-4 border-ink/5">
+  <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row gap-3 items-center justify-between font-bold text-sm text-ink/60">
+    <p>🇨🇴 Colombia Viva — Aventura Pixel · Hecho para que los niños amen su historia.</p>
+    <a href="https://github.com/fedelopezm/colombia-viva-juego" class="hover:text-verde">Ver el proyecto en GitHub →</a>
+  </div>
+  <div class="flex h-2"><div class="flex-[2] bg-amarillo"></div><div class="flex-1 bg-azul"></div><div class="flex-1 bg-rojo"></div></div>
+</footer>
+</body>
+</html>

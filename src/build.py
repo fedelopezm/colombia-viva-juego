@@ -15,4 +15,8 @@ for a, b in [("var(--hatch-widget-text)","#1c2733"),("var(--hatch-widget-surface
     page = page.replace(a, b)
 html = '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colombia Viva — Aventura Pixel</title></head><body style="margin:0;padding:12px;background:#dff0d8;max-width:860px;margin-inline:auto">\n' + page + '\n</body></html>'
 (d / "index.html").write_text(html); (d / "src/index.html").write_text(html)
-print("build ok", len(html))
+landing = (d / "src/landing-template.html").read_text()
+for slug in re.findall(r"__IMG_([a-z0-9-]+)__", landing):
+    landing = landing.replace(f"__IMG_{slug}__", b64(d / f"assets/personajes/{slug}-web.jpg", "image/jpeg"))
+(d / "landing.html").write_text(landing)
+print("build ok", len(html), "landing", len(landing))
