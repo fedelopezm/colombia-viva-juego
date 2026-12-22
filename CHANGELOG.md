@@ -4,3 +4,9 @@
 - Roadmap Scrum y diseño de capítulos.
 - Capítulo 1 jugable: aldea, 4 estaciones de aprendizaje, 6 alimentos, quiz de 5 preguntas, 3 vidas con reinicio.
 - Sprites pixel art: exploradora y Simón Bolívar (capítulo de Independencia).
+
+## Sprint 1.1 — Mapa de aventura (2026-12-21)
+- Rediseño tipo Zelda Game Boy: mapa abierto vista superior con cámara y minimapa.
+- Sistema de misiones/quests (5 en el Capítulo 1) con marcador ❗ y diario 📜.
+- Glosario 🏆 con 9 palabras desbloqueables y trofeos ⭐ por misión.
+- Menú principal con misiones y glosario.
