@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colombia Viva — Aventura Pixel</title></head><body style="margin:0;padding:12px;background:#dff0d8;max-width:860px;margin-inline:auto">
+<style>
+*{box-sizing:border-box}.wrap{font-family:system-ui,sans-serif;color:#1c2733;background:#ffffff;border:1px solid #cfd8c9;border-radius:16px;padding:10px;position:relative}
+canvas{width:100%;height:auto;display:block;border-radius:10px;image-rendering:pixelated;background:#aee1f9;touch-action:none}
+.hud{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:13px;padding:2px 2px 8px;flex-wrap:wrap}
+.btns{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.grp{display:flex;gap:8px}
+button{border:1px solid #cfd8c9;background:#eef4ea;color:#1c2733;border-radius:12px;padding:12px 15px;font-size:15px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+button:active{background:#2e7d4f;color:#ffffff}
+.note{font-size:12px;color:#5c6b5c;margin-top:8px;text-align:center}
+.panel{position:absolute;left:14px;right:14px;top:52px;background:#ffffff;color:#1c2733;border:2px solid #2e7d4f;border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:none;z-index:5}
+.panel h3{margin:0 0 6px;font-size:17px}.panel p{white-space:pre-line;margin:0 0 10px;font-size:14px;line-height:1.45}
+.panel .opts{display:grid;gap:8px}.panel .opts button{text-align:left}
+.menu{position:absolute;inset:44px 14px 86px;background:linear-gradient(180deg,rgba(255,248,220,.97),rgba(255,255,255,.97));color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:6;overflow:auto}
+.menu h2{margin:2px 0 4px;font-size:26px}.menu p{margin:4px 0 12px;font-size:14px}
+.menu .opts{display:grid;gap:9px;max-width:340px;margin:0 auto}.menu button{font-size:16px;padding:13px}
+.menu .start{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
+</style>
+<div class="wrap">
+<div class="hud"><span>❤️ <span id="lives">❤️❤️❤️</span></span><span id="obj">Explora la aldea y habla en las 4 estaciones 💬</span><span>🧺 <span id="foods">0</span>/6</span></div>
+<canvas id="c" width="480" height="270"></canvas>
+<div class="panel" id="panel"><h3 id="pt"></h3><p id="pb"></p><div class="opts" id="po"></div></div>
+<div class="menu" id="menu"><h2>🇨🇴 Colombia Viva</h2><p><b>Aventura Pixel</b> · Aprende la historia de Colombia jugando</p><div class="opts">
+<button class="start" id="m-start">▶ Comenzar · Capítulo 1</button>
+<button id="m-info">ℹ️ Información del juego</button>
+<button id="m-how">🎮 Cómo jugar e interacciones</button>
+<button id="m-chapters">📚 Capítulos</button>
+</div><p style="font-size:12px;color:#5c6b5c;margin-top:12px">Capítulo 1: Los pueblos indígenas 🌱 · 3 vidas ❤️❤️❤️</p></div>
+<div class="btns"><div class="grp"><button id="l">◀</button><button id="r">▶</button></div><div class="grp"><button id="home">🏠</button><button id="talk">💬 Hablar</button><button id="j">⬆ Saltar</button></div></div>
+<div class="note">Capítulo 1 · Los pueblos indígenas — Flechas/A,D moverse · Espacio saltar · E hablar. 3 vidas: si las pierdes, el capítulo vuelve a comenzar.</div>
+</div>
+<script>
+const img=new Image();img.src="data:image/png;base64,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";
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+const G=232,WORLD=1950;let keys={},cam=0,t=0,lives=3,foodGot=0,visited=new Set(),paused=true,quizI=-1,won=false;
+const P={x:30,y:G-52,w:30,h:52,vx:0,vy:0,face:1,ground:true};
+const stations=[
+{x:300,icon:'🏠',title:'🏠 Cómo vivían',body:'Las familias muiscas vivían en bohíos: casas de bahareque (caña y barro) con techo de paja, cerca del agua y de sus cultivos. Vestían mantas de algodón y cuidaban las lagunas, que para ellos eran sagradas.'},
+{x:780,icon:'🧑‍🌾',title:'🧑‍🌾 Cómo cultivaban',body:'En la chagra sembraban varios alimentos juntos. Hacían camellones, montículos de tierra para manejar el agua, y terrazas en las laderas. Lejos de aquí, los zenúes construyeron enormes canales para que las inundaciones no dañaran sus cultivos.'},
+{x:1240,icon:'🌽',title:'🌽 Qué comían',body:'El maíz era el alimento más importante: con él hacían arepas y mazamorra. También comían papa, yuca, fríjol, auyama, cubios y frutas. ¡Muchos de esos alimentos todavía están en tu plato hoy!'},
+{x:1640,icon:'🧂',title:'🧂 El trueque',body:'No usaban monedas como hoy: intercambiaban productos. Los muiscas ofrecían sal de Zipaquirá y Nemocón y mantas de algodón, y recibían alimentos de tierras calientes. Así, pueblos de climas distintos se ayudaban.'}];
+let foods=[{x:470,e:'🌽',n:'maíz'},{x:620,e:'🥔',n:'papa'},{x:960,e:'🍠',n:'yuca'},{x:1100,e:'🫘',n:'fríjol'},{x:1400,e:'🎃',n:'auyama'},{x:1780,e:'🧂',n:'sal'}].map(f=>({...f,got:false}));
+const quiz=[
+{q:'¿Cómo se llamaban las casas de bahareque con techo de paja?',o:['Bohíos','Castillos','Edificios'],a:0,why:'¡Correcto! Eran los bohíos.'},
+{q:'¿Cuál era el alimento más importante de los muiscas?',o:['El arroz','El maíz','El pan de trigo'],a:1,why:'¡Correcto! El maíz era la base de su comida.'},
+{q:'¿Para qué servían los camellones?',o:['Para dormir','Para manejar el agua al cultivar','Para jugar'],a:1,why:'¡Correcto! Ayudaban a cultivar controlando el agua.'},
+{q:'Sin monedas como hoy, ¿cómo conseguían productos de otros climas?',o:['Con trueque (intercambio)','En un supermercado','No conseguían nada'],a:0,why:'¡Correcto! Intercambiaban sal, mantas y alimentos.'},
+{q:'¿Qué pueblo construyó grandes canales contra las inundaciones?',o:['Los zenúes','Los romanos','Los vikingos'],a:0,why:'¡Correcto! Los zenúes, en los ríos del Caribe.'}];
+function hearts(){document.getElementById('lives').textContent='❤️'.repeat(Math.max(0,lives))||'💔';document.getElementById('foods').textContent=foodGot;}
+function restart(msg){lives=3;foodGot=0;visited=new Set();foods.forEach(f=>f.got=false);P.x=30;P.y=G-52;quizI=-1;won=false;hearts();show('🔄 El capítulo vuelve a comenzar',msg,[['¡A intentarlo otra vez!',closePanel]]);document.getElementById('obj').textContent='Explora la aldea y habla en las 4 estaciones 💬';}
+function show(title,body,opts){paused=true;const p=document.getElementById('panel');p.style.display='block';document.getElementById('pt').textContent=title;document.getElementById('pb').textContent=body;const o=document.getElementById('po');o.innerHTML='';opts.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;o.appendChild(b);});}
+function closePanel(){document.getElementById('panel').style.display='none';paused=false;}
+function nearStation(){return stations.find(s=>Math.abs(P.x-s.x)<55);}
+function talk(){if(paused||won)return;const s=nearStation();
+ if(s){visited.add(s.title);show(s.title,s.body,[['Entendido 👍',()=>{closePanel();checkObj();}]]);return;}
+ if(P.x>WORLD-170){startQuiz();return;}
+ show('💬 Sigue explorando','Camina hasta una estación con letrero (🏠 🧑‍🌾 🌽 🧂), recoge los alimentos de la canasta y al final llega al letrero de preguntas ❓.',[['Seguir',closePanel]]);}
+function checkObj(){if(visited.size>=4)document.getElementById('obj').textContent='¡Ya aprendiste todo! Ve al final y responde las preguntas ❓';else document.getElementById('obj').textContent='Estaciones visitadas: '+visited.size+'/4 💬';}
+function startQuiz(){if(visited.size<4){show('❓ Antes de las preguntas','Todavía te faltan estaciones por visitar ('+visited.size+'/4). Habla en 🏠 🧑‍🌾 🌽 🧂 y vuelve aquí.',[['Voy a explorar',closePanel]]);return;}quizI=0;ask();}
+function ask(){const q=quiz[quizI];show('❓ Pregunta '+(quizI+1)+' de 5',q.q,q.o.map((o,i)=>[o,()=>answer(i)]));}
+function answer(i){const q=quiz[quizI];
+ if(i===q.a){quizI++;if(quizI>=quiz.length){won=true;show('⭐ ¡Capítulo 1 completado!','Aprendiste cómo vivían, qué comían y cómo cultivaban los pueblos indígenas. Dato importante: no desaparecieron; hoy en Colombia viven más de 100 pueblos indígenas con sus lenguas y culturas. 🧺 Alimentos recogidos: '+foodGot+'/6',[['Jugar otra vez',()=>restart('Repite el capítulo y recoge los 6 alimentos.')]]);}else show('✅ ¡Muy bien!',q.why,[['Siguiente pregunta',ask]]);}
+ else{lives--;hearts();if(lives<=0){restart('Perdiste tus 3 vidas en las preguntas. No pasa nada: explora de nuevo, escucha en cada estación y vuelve a intentarlo.');}else{quizI++;const next=quizI>=quiz.length?null:ask;show('💔 Esa no era','Te queda'+(lives===1?' 1 vida':'n '+lives+' vidas')+'. La respuesta correcta era: '+q.o[q.a]+'.',next?[['Siguiente pregunta',next]]:[['Ver resultado',()=>{if(lives>0){won=true;show('⭐ ¡Capítulo 1 completado!','Terminaste las preguntas con '+lives+' vida(s). Repite el capítulo cuando quieras para ganar las 3. 🧺 Alimentos: '+foodGot+'/6',[['Jugar otra vez',()=>restart('¡A por la partida perfecta!')]]);}}]]);}}}
+function jump(){if(P.ground&&!paused){P.vy=-11;P.ground=false;}}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowleft','arrowright'].includes(k))e.preventDefault();if(k===' '||k==='w'||k==='arrowup')jump();if(k==='e')talk();});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function hold(id,k){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));}
+hold('l','left');hold('r','right');
+document.getElementById('j').addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+document.getElementById('talk').addEventListener('pointerdown',e=>{e.preventDefault();talk();});
+function step(){t++;
+ if(!paused){const L=keys.left||keys.arrowleft||keys.a,R=keys.right||keys.arrowright||keys.d;
+ P.vx=L?-3.1:R?3.1:0;if(L)P.face=-1;if(R)P.face=1;P.x=Math.max(0,Math.min(WORLD-40,P.x+P.vx));
+ P.vy+=0.55;P.y+=P.vy;P.ground=false;if(P.y+P.h>=G){P.y=G-P.h;P.vy=0;P.ground=true;}
+ foods.forEach(f=>{if(!f.got&&Math.abs(P.x-f.x)<30&&P.y+P.h>G-55){f.got=true;foodGot++;hearts();document.getElementById('obj').textContent='🧺 Recogiste: '+f.n+' ('+foodGot+'/6)';}});
+ cam=Math.max(0,Math.min(WORLD-480,P.x-180));}
+ draw();requestAnimationFrame(step);}
+function bohio(cx){x.fillStyle='#c9a15f';x.beginPath();x.moveTo(cx-52,G);x.lineTo(cx,G-86);x.lineTo(cx+52,G);x.fill();x.fillStyle='#8a5a33';x.beginPath();x.moveTo(cx-58,G-38);x.lineTo(cx,G-92);x.lineTo(cx+58,G-38);x.lineTo(cx+40,G-38);x.lineTo(cx,G-74);x.lineTo(cx-40,G-38);x.fill();x.fillStyle='#5b3a1e';x.fillRect(cx-11,G-38,22,38);}
+function tree(cx,s){x.fillStyle='#6d4525';x.fillRect(cx-4,G-44*s,8,44*s);x.fillStyle='#3e8e4f';x.beginPath();x.arc(cx,G-58*s,30*s,0,7);x.arc(cx-24*s,G-42*s,20*s,0,7);x.arc(cx+24*s,G-42*s,20*s,0,7);x.fill();}
+function draw(){const g=x.createLinearGradient(0,0,0,270);g.addColorStop(0,'#8fd0f5');g.addColorStop(1,'#e8f7ff');x.fillStyle=g;x.fillRect(0,0,480,270);
+ x.fillStyle='#fff3b0';x.beginPath();x.arc(436,36,19,0,7);x.fill();
+ for(let i=0;i<6;i++){const mx=i*320-(cam*0.45%320)-140;x.fillStyle=i%2?'#7fae7a':'#93bd8b';x.beginPath();x.moveTo(mx,G);x.lineTo(mx+150,86);x.lineTo(mx+300,G);x.fill();}
+ x.save();x.translate(-cam,0);
+ x.fillStyle='#69a85a';x.fillRect(0,G,WORLD,38);x.fillStyle='#7fbc6d';x.fillRect(0,G,WORLD,8);
+ x.fillStyle='#d9c08a';x.fillRect(0,G+14,WORLD,10);
+ // lago
+ x.fillStyle='#57b6e8';x.beginPath();x.ellipse(1640,G+22,150,17,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.fillRect(1560,G+16,70,4);x.fillRect(1660,G+26,90,4);
+ bohio(240);bohio(380);bohio(1180);tree(120,1);tree(560,1.15);tree(1010,1);tree(1460,1.1);tree(1860,.9);
+ // chagra: rows of crops
+ for(let r=0;r<3;r++)for(let i=0;i<7;i++){const cx=690+i*30,cy=G-6-r*2;x.fillStyle='#5d8f3e';x.fillRect(cx,cy-26-r*6,5,26+r*6);x.fillStyle=r%2?'#f2c230':'#69b84f';x.beginPath();x.arc(cx+2,cy-30-r*6,9,0,7);x.fill();}
+ x.fillStyle='#8a5a33';for(let r=0;r<3;r++)x.fillRect(680,G-4-r*7,220,5);
+ // mercado stalls
+ [1180,1300].forEach((mx,i)=>{x.fillStyle='#8a5a33';x.fillRect(mx-42,G-34,84,8);x.fillStyle=i?'#c94f42':'#2e7f86';x.beginPath();x.moveTo(mx-50,G-34);x.lineTo(mx,G-62);x.lineTo(mx+50,G-34);x.fill();x.font='18px serif';x.fillText(i?'🧂🍯':'🌽🥔',mx-24,G-40);});
+ stations.forEach(s=>{const done=visited.has(s.title);x.fillStyle='#6d4525';x.fillRect(s.x-3,G-64,6,64);x.fillStyle=done?'#bfe3b4':'#fff7dd';x.fillRect(s.x-24,G-96,48,34);x.strokeStyle='#8a5a33';x.strokeRect(s.x-24,G-96,48,34);x.font='22px serif';x.textAlign='center';x.fillText(s.icon,s.x,G-71);x.textAlign='left';
+  if(Math.abs(P.x-s.x)<55&&!paused){x.fillStyle='rgba(0,0,0,.65)';x.fillRect(s.x-52,G-128,104,22);x.fillStyle='#fff';x.font='bold 12px system-ui';x.textAlign='center';x.fillText('💬 Pulsa Hablar',s.x,G-113);x.textAlign='left';}});
+ // quiz sign
+ x.fillStyle='#6d4525';x.fillRect(WORLD-96,G-70,7,70);x.fillStyle='#ffe08a';x.fillRect(WORLD-130,G-108,76,40);x.strokeStyle='#8a5a33';x.strokeRect(WORLD-130,G-108,76,40);x.font='24px serif';x.textAlign='center';x.fillText('❓',WORLD-92,G-80);x.textAlign='left';
+ foods.forEach(f=>{if(f.got)return;const bob=Math.sin(t/11+f.x)*3;x.font='24px serif';x.fillText(f.e,f.x-12,G-18+bob);});
+ let fr=0;if(!P.ground)fr=3;else if(P.vx!==0&&!paused)fr=(Math.floor(t/8)%2)+1;
+ x.save();x.translate(P.x+15,P.y);x.scale(P.face,1);if(img.complete)x.drawImage(img,fr*40,0,40,56,-24,-14,48,67);x.restore();
+ x.restore();}
+const menu=document.getElementById('menu');
+function openMenu(){paused=true;menu.style.display='block';document.getElementById('panel').style.display='none';}
+function menuInfo(title,body){show(title,body,[['⬅ Volver al menú',()=>{closePanel();openMenu();}]]);}
+document.getElementById('m-start').onclick=()=>{menu.style.display='none';paused=false;};
+document.getElementById('home').addEventListener('pointerdown',e=>{e.preventDefault();openMenu();});
+document.getElementById('m-info').onclick=()=>menuInfo('ℹ️ Información','Colombia Viva es un juego educativo para niños: en cada capítulo viajas por una época de Colombia, conversas con personajes, recoges objetos y respondes preguntas. Capítulo 1: los pueblos indígenas, cómo vivían, qué comían y cómo cultivaban. Dato importante: los pueblos indígenas siguen vivos hoy en Colombia.');
+document.getElementById('m-how').onclick=()=>menuInfo('🎮 Cómo jugar','◀ ▶ o flechas/A,D: caminar. ⬆ Saltar o Espacio: saltar. 💬 Hablar o tecla E: conversar en las estaciones 🏠 🧑‍🌾 🌽 🧂 y responder al final ❓. Recoge los 6 alimentos 🧺. Tienes 3 vidas ❤️❤️❤️: cada respuesta mala quita una, y si las pierdes todas, el capítulo vuelve a comenzar.');
+document.getElementById('m-chapters').onclick=()=>menuInfo('📚 Capítulos','1. 🌱 Pueblos indígenas (jugable ahora)\n2. ⛵ Llegada de los españoles (pronto)\n3. 🏰 La Colonia (pronto)\n4. ⚔️ Independencia con Simón Bolívar (pronto)\n5. 🚂 República (pronto)\n6. 🇨🇴 Colombia hoy (pronto)');
+hearts();img.onload=()=>step();if(img.complete)step();
+</script>
+
+</body></html>
