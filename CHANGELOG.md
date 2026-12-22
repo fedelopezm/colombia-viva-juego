@@ -14,3 +14,7 @@
 ## Fix — Cultivo y bohíos (2026-12-21)
 - Interacción de siembra con mayor alcance, prioridad sobre NPC y válida en cualquier orden de misiones; tocar el mapa también interactúa.
 - Bohíos rediseñados como el diseño original: techo cónico de paja con anillos, paredes de bahareque, puerta de madera y ventanas.
+
+## Personajes y objetos históricos (2026-12-21)
+- Nueva sección 👥 Personajes históricos con 9 biografías (pueblos indígenas, Bolívar, Policarpa, Nariño, Santander).
+- Nueva sección 🏺 Objetos históricos con 9 fichas (Balsa Muisca, Poporo Quimbaya, sombrero vueltiao, murallas de Cartagena…).

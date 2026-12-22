@@ -19,7 +19,7 @@ button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-
 .menu .start{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
 </style>
 <div class="wrap">
-<div class="hud"><span id="lives">❤️❤️❤️</span><span id="obj">📜 Misión: habla con la abuela 👵</span><span><button id="bquests">📜</button> <button id="bgloss">🏆</button> <button id="home">🏠</button></span></div>
+<div class="hud"><span id="lives">❤️❤️❤️</span><span id="obj">📜 Misión: habla con la abuela 👵</span><span><button id="bquests">📜</button> <button id="bgloss">🏆</button> <button id="bpeople">👥</button> <button id="bobjects">🏺</button> <button id="home">🏠</button></span></div>
 <canvas id="c" width="480" height="360"></canvas>
 <div class="panel" id="panel"><h3 id="pt"></h3><p id="pb"></p><div class="opts" id="po"></div></div>
 <div class="menu" id="menu"><h2>🇨🇴 Colombia Viva</h2><p><b>Aventura Pixel</b> · Explora el mapa, cumple misiones y desbloquea el glosario</p><div class="opts">
@@ -28,6 +28,8 @@ button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-
 <button id="m-how">🎮 Cómo jugar e interacciones</button>
 <button id="m-quests">📜 Misiones del capítulo</button>
 <button id="m-gloss">🏆 Glosario y trofeos</button>
+<button id="m-people">👥 Personajes históricos</button>
+<button id="m-objects">🏺 Objetos históricos</button>
 <button id="m-chapters">📚 Capítulos</button>
 </div><p style="font-size:12px;color:#5c6b5c;margin-top:12px">Capítulo 1: Los pueblos indígenas 🌱 · 3 vidas ❤️❤️❤️</p></div>
 <div class="btns"><div class="dpad"><button class="u" id="bu">⬆</button><button class="l" id="bl">⬅</button><button class="d" id="bd">⬇</button><button class="r" id="br">➡</button></div><button class="abtn" id="ba">A<br><span style="font-size:11px">Hablar</span></button></div>
@@ -76,6 +78,32 @@ function show(title,body,opts){paused=true;const p=document.getElementById('pane
 function closePanel(){document.getElementById('panel').style.display='none';if(document.getElementById('menu').style.display==='none')paused=false;}
 function completeQuest(msg){quest++;setObj();show('🏆 ¡Misión completada!',msg+'\n\nTrofeos: '+'⭐'.repeat(quest)+' · Nuevas palabras en tu glosario 🏆');}
 function restart(msg){lives=3;quest=0;won=false;hasSalt=false;planted=0;unlocked=new Set();foods.forEach(f=>f.got=false);plots.forEach(p=>p.s=0);P.x=150;P.y=430;hearts();setObj();show('🔄 El capítulo vuelve a comenzar',msg);}
+
+const characters=[
+{e:'🌱',n:'Los muiscas',era:'Cap. 1 · Altiplano cundiboyacense',bio:'Pueblo indígena de las montañas frías de Cundinamarca y Boyacá. Vivían en bohíos, cultivaban papa y maíz, tejían mantas de algodón y comerciaban con sal de Zipaquirá y Nemocón. Para ellos las lagunas eran sagradas.',dato:'La Balsa Muisca cuenta la ceremonia que dio origen a la leyenda de El Dorado.'},
+{e:'🏔️',n:'Los taironas',era:'Cap. 1 · Sierra Nevada de Santa Marta',bio:'Construyeron pueblos de piedra con terrazas y caminos en la Sierra Nevada, cerca del mar Caribe. Cultivaban en distintos pisos térmicos y eran grandes orfebres y tejedores. Sus descendientes, como los kogui y arhuacos, cuidan hoy la Sierra.',dato:'Ciudad Perdida, su pueblo más famoso, es más antigua que Machu Picchu.'},
+{e:'🌊',n:'Los zenúes',era:'Cap. 1 · Ríos Sinú y San Jorge',bio:'Ingenieros del agua: construyeron enormes canales y camellones para cultivar sin que las inundaciones dañaran sus cosechas. También tejían el sombrero vueltiao, hoy símbolo de Colombia.',dato:'Su sistema de canales cubría unas 100.000 hectáreas.'},
+{e:'✨',n:'Los quimbayas',era:'Cap. 1 · Eje Cafetero',bio:'Famosos por su orfebrería en oro: poporos, narigueras y figuras con un acabado perfecto. Vivían en casas de guadua y cultivaban maíz, yuca y fríjol.',dato:'El Poporo Quimbaya fue la primera pieza del Museo del Oro (1939).'},
+{e:'🗿',n:'San Agustín y Tierradentro',era:'Cap. 1 · Huila y Cauca',bio:'Pueblos del sur que tallaron enormes estatuas de piedra y tumbas subterráneas pintadas. Todavía guardan misterios que los arqueólogos siguen estudiando.',dato:'Sus parques arqueológicos son Patrimonio Mundial de la UNESCO.'},
+{e:'⚔️',n:'Simón Bolívar',era:'Cap. 4 · 1783–1830',bio:'Nació en Caracas y se convirtió en el Libertador: cruzó los Andes con su ejército, ganó la Batalla de Boyacá el 7 de agosto de 1819 y ayudó a independizar a Colombia, Venezuela, Ecuador, Perú y Bolivia.',dato:'Soñaba con una América unida y libre. Lo conocerás en el Capítulo 4.'},
+{e:'🌺',n:'Policarpa Salavarrieta',era:'Cap. 4 · hacia 1795–1817',bio:'"La Pola" nació en Guaduas y fue costurera y maestra. Espió para los patriotas durante la Reconquista española, llevando mensajes e información. Fue fusilada en Bogotá el 14 de noviembre de 1817 y es la heroína más recordada de la independencia.',dato:'El 14 de noviembre es el Día de la Mujer Colombiana en su honor.'},
+{e:'📜',n:'Antonio Nariño',era:'Cap. 3–4 · 1765–1823',bio:'Tradujo e imprimió en secreto los Derechos del Hombre, por lo que fue encarcelado. Defendió la independencia y la idea de un país unido.',dato:'Su casa en Bogotá hoy es un museo.'},
+{e:'🎖️',n:'Francisco de Paula Santander',era:'Cap. 4–5 · 1792–1840',bio:'General patriota en Boyacá y luego presidente. Organizaba las leyes y la educación del nuevo país: por eso lo llaman "el Hombre de las Leyes".',dato:'Bolívar y Santander no siempre estuvieron de acuerdo sobre cómo gobernar.'}];
+const objects=[
+{e:'🛶',n:'La Balsa Muisca',era:'Cap. 1 · Museo del Oro, Bogotá',bio:'Pequeña balsa de oro con once personajes, hecha con la técnica de la cera perdida. Representa la ceremonia de un cacique muisca en una laguna sagrada, origen de la leyenda de El Dorado. Fue hallada en Pasca en 1969.',dato:'Mide solo 19,5 cm: ¡cabe en tus manos!'},
+{e:'🏺',n:'El Poporo Quimbaya',era:'Cap. 1 · Museo del Oro, Bogotá',bio:'Recipiente de oro en forma de calabaza para guardar la cal del mambeo de coca. Su brillo y perfección muestran la maestría de los orfebres quimbayas. Fue la primera pieza guardada por el Museo del Oro en 1939.',dato:'Pesa 777 gramos, casi como una botella de agua llena.'},
+{e:'🗿',n:'Las estatuas de San Agustín',era:'Cap. 1 · Huila',bio:'Cientos de esculturas de piedra de personas, animales y seres fantásticos, algunas de varios metros. Guardaban tumbas y lugares ceremoniales del sur de Colombia.',dato:'Son Patrimonio Mundial de la UNESCO desde 1995.'},
+{e:'👒',n:'El sombrero vueltiao',era:'Cap. 1 · Pueblo zenú',bio:'Tejido a mano con fibras de caña flecha por artesanos zenúes de Córdoba y Sucre. Cada vuelta del tejido cuenta una historia. Es símbolo cultural de Colombia.',dato:'Un sombrero fino puede tardar semanas en tejerse.'},
+{e:'🧶',n:'La mochila arhuaca',era:'Cap. 1 y 6 · Sierra Nevada',bio:'Tejida por mujeres arhuacas con lana de oveja. Sus dibujos representan la naturaleza y el pensamiento de su pueblo. Cada mochila es única.',dato:'Tejerla puede tomar meses: es un libro que se lleva al hombro.'},
+{e:'🧂',n:'La sal de Zipaquirá',era:'Cap. 1 y 3 · Cundinamarca',bio:'La sal era un tesoro para conservar alimentos y hacer trueque. Los muiscas la sacaban de minas como Zipaquirá y Nemocón y la intercambiaban con pueblos lejanos.',dato:'Hoy dentro de la mina hay una Catedral de Sal subterránea.'},
+{e:'🏰',n:'Las murallas de Cartagena',era:'Cap. 3 · Cartagena',bio:'Muros gigantes de piedra construidos en la época colonial para proteger la ciudad y su puerto de los piratas. Caminar sobre ellas es viajar en el tiempo.',dato:'Miden unos 11 kilómetros de largo.'},
+{e:'📜',n:'El Acta del 20 de julio',era:'Cap. 4 · 1810',bio:'Documento firmado en Santafé de Bogotá el 20 de julio de 1810, el día del grito de independencia. Todo empezó, según la historia, con un florero prestado que no quisieron prestar.',dato:'Por eso el 20 de julio es el Día de la Independencia de Colombia.'},
+{e:'⚔️',n:'La espada de Bolívar',era:'Cap. 4 · Museo Quinta de Bolívar',bio:'Espada del Libertador Simón Bolívar, símbolo de las campañas de independencia y del Cruce de los Andes hacia Boyacá.',dato:'Se guarda en la Quinta de Bolívar, en Bogotá.'}];
+function gallery(kind,fromMenu){const items=kind==='people'?characters:objects;
+ show(kind==='people'?'👥 Personajes históricos':'🏺 Objetos históricos',
+ kind==='people'?'Toca un personaje para leer su biografía.':'Toca un objeto para conocer su historia.',
+ [...items.map(it=>[it.e+' '+it.n,()=>show(it.e+' '+it.n,it.era+'\n\n'+it.bio+'\n\n💡 Dato curioso: '+it.dato,[['⬅ Volver a la lista',()=>gallery(kind,fromMenu)]])]),
+  ['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
 function questLog(fromMenu){const lines=quests.map((q,i)=>(i<quest||won?'✅':i===quest?'▶️':'🔒')+' '+(i+1)+'. '+q.t+' — '+q.d).join('\n');show('📜 Misiones del Capítulo 1',lines,[['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
 function glossLog(fromMenu){const lines=Object.entries(glossary).map(([k,v])=>unlocked.has(k)?'🏆 '+k+': '+v:'🔒 ??? — sigue explorando para desbloquearlo').join('\n');show('🏆 Glosario y trofeos ('+unlocked.size+'/'+Object.keys(glossary).length+')','Trofeos de misiones: '+'⭐'.repeat(quest)+(quest?'':'—')+'\n\n'+lines,[['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
 function near(o,d){return Math.hypot(P.x+13-(o.x+13),P.y+15-(o.y+15))<(d||58);}
@@ -111,9 +139,13 @@ function openMenu(){paused=true;menu.style.display='block';document.getElementBy
 document.getElementById('home').onclick=openMenu;
 document.getElementById('bquests').onclick=()=>questLog(false);
 document.getElementById('bgloss').onclick=()=>glossLog(false);
+document.getElementById('bpeople').onclick=()=>gallery('people',false);
+document.getElementById('bobjects').onclick=()=>gallery('objects',false);
 document.getElementById('m-start').onclick=()=>{menu.style.display='none';paused=false;};
 document.getElementById('m-quests').onclick=()=>questLog(true);
 document.getElementById('m-gloss').onclick=()=>glossLog(true);
+document.getElementById('m-people').onclick=()=>gallery('people',true);
+document.getElementById('m-objects').onclick=()=>gallery('objects',true);
 document.getElementById('m-info').onclick=()=>show('ℹ️ Información','Colombia Viva es un juego educativo para niños: exploras un mapa de aventura, cumples misiones, conversas con personajes y desbloqueas palabras en tu glosario 🏆. Capítulo 1: los pueblos indígenas, cómo vivían, qué comían y cómo cultivaban.',[['⬅ Volver al menú',()=>{closePanel();openMenu();}]]);
 document.getElementById('m-how').onclick=()=>show('🎮 Cómo jugar','⬆⬇⬅➡ o flechas/WASD: caminar por el mapa. Botón A o tecla E: hablar, sembrar y recoger. Sigue el ❗ amarillo hasta tu misión. 📜 muestra tus misiones y 🏆 tu glosario y trofeos. Tienes 3 vidas ❤️❤️❤️: si las pierdes en las preguntas, el capítulo vuelve a comenzar.',[['⬅ Volver al menú',()=>{closePanel();openMenu();}]]);
 document.getElementById('m-chapters').onclick=()=>show('📚 Capítulos','1. 🌱 Pueblos indígenas (jugable ahora)\n2. ⛵ Llegada de los españoles (pronto)\n3. 🏰 La Colonia (pronto)\n4. ⚔️ Independencia con Simón Bolívar (pronto)\n5. 🚂 República (pronto)\n6. 🇨🇴 Colombia hoy (pronto)',[['⬅ Volver al menú',()=>{closePanel();openMenu();}]]);

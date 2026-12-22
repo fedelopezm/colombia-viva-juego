@@ -14,3 +14,6 @@ Contenido revisado contra estas referencias (consulta: diciembre 2026):
   https://www.twinkl.co.uk/teaching-wiki/culturas-indigenas-de-colombia
 
 > Regla del proyecto: ningún dato entra al juego sin poder rastrearse a una fuente. Si una fuente es débil, se busca una mejor antes de publicar el capítulo.
+
+- Policarpa Salavarrieta (hacia 1795–1817, heroína de la independencia): https://enciclopedia.banrepcultural.org/index.php?title=Policarpa_Salavarrieta&diff=29934&oldid=29696
+- Balsa Muisca y Poporo Quimbaya, Museo del Oro: https://bogotasights.com/es/guide/museos-y-cultura/gold-museum/
