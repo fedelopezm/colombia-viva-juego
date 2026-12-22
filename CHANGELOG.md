@@ -10,3 +10,7 @@
 - Sistema de misiones/quests (5 en el Capítulo 1) con marcador ❗ y diario 📜.
 - Glosario 🏆 con 9 palabras desbloqueables y trofeos ⭐ por misión.
 - Menú principal con misiones y glosario.
+
+## Fix — Cultivo y bohíos (2026-12-21)
+- Interacción de siembra con mayor alcance, prioridad sobre NPC y válida en cualquier orden de misiones; tocar el mapa también interactúa.
+- Bohíos rediseñados como el diseño original: techo cónico de paja con anillos, paredes de bahareque, puerta de madera y ventanas.

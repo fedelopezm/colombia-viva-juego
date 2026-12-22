@@ -82,10 +82,15 @@ function questLog(fromMenu){const lines=quests.map((q,i)=>(i<quest||won?'✅':i=
 function glossLog(fromMenu){const lines=Object.entries(glossary).map(([k,v])=>unlocked.has(k)?'🏆 '+k+': '+v:'🔒 ??? — sigue explorando para desbloquearlo').join('\n');show('🏆 Glosario y trofeos ('+unlocked.size+'/'+Object.keys(glossary).length+')','Trofeos de misiones: '+'⭐'.repeat(quest)+(quest?'':'—')+'\n\n'+lines,[['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
 function near(o,d){return Math.hypot(P.x+13-(o.x+13),P.y+15-(o.y+15))<(d||58);}
 function interact(){if(paused)return;
- const npc=npcs.find(n=>near(n));
+ const plot=plots.find(p=>Math.hypot((P.x+13)-p.x,(P.y+15)-p.y)<72);
+ if(plot){if(plot.s===0){plot.s=1;planted++;
+   if(planted>=3&&quest===2){unlock(['Chagra','Camellón','Zenúes']);completeQuest('Sembraste la chagra. Los camellones ayudan a manejar el agua, y los zenúes hicieron canales gigantes contra las inundaciones.');}
+   else if(planted>=3){unlock(['Chagra','Camellón','Zenúes']);show('🌱 ¡Chagra sembrada!','Sembraste las 3 parcelas. Cuando llegues a la misión de sembrar, ya estará hecha. Sigue tu misión actual 📜.');}
+   else show('🌱 ¡Sembrado!','Parcelas sembradas: '+planted+'/3. Acércate a otra parcela 🕳️ y pulsa A otra vez.');}
+  else show('🌱 Ya sembraste aquí','Esta parcela ya tiene su semilla ('+planted+'/3). Busca otra parcela 🕳️ en la chagra.');
+  return;}
+ const npc=npcs.find(n=>near(n,72));
  if(npc){talk(npc);return;}
- const plot=plots.find(p=>Math.hypot(P.x-p.x,P.y-p.y)<52);
- if(plot&&quest===2&&plot.s===0){plot.s=1;planted++;if(planted>=3){unlock(['Chagra','Camellón','Zenúes']);completeQuest('Sembraste la chagra. Los camellones ayudan a manejar el agua, y los zenúes hicieron canales gigantes contra las inundaciones.');}else show('🌱 ¡Sembrado!','Parcelas sembradas: '+planted+'/3. La chagra mezcla varios cultivos para cuidar la tierra.');return;}
  if(quest===3&&!hasSalt&&Math.hypot(P.x-790,P.y-260)<58){hasSalt=true;unlock(['Sal']);show('🧂 ¡Encontraste la sal!','La sal de Zipaquirá y Nemocón era un tesoro para el trueque. Llévala a la comerciante en el mercado (sureste).');return;}
  show('💬 Explora el mapa','Sigue el signo ❗ amarillo: marca tu misión actual. Revisa 📜 para ver tus misiones y 🏆 para tu glosario.');}
 function talk(npc){
@@ -102,6 +107,7 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function hold(id,k){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));}
 hold('bu','up');hold('bd','down');hold('bl','left');hold('br','right');
 document.getElementById('ba').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();interact();});
 const menu=document.getElementById('menu');
 function openMenu(){paused=true;menu.style.display='block';document.getElementById('panel').style.display='none';}
 document.getElementById('home').onclick=openMenu;
@@ -119,12 +125,27 @@ function step(){t++;
  P.moving=!!(dx||dy);if(dx)P.face=dx>0?1:-1;
  if(!collide(P.x+dx,P.y))P.x+=dx;if(!collide(P.x,P.y+dy))P.y+=dy;
  foods.forEach(f=>{if(!f.got&&Math.hypot(P.x-f.x,P.y-f.y)<34){f.got=true;if(f.n==='maíz')unlock(['Maíz']);const main=foods.slice(0,3).filter(v=>v.got).length;
-   if(quest===1&&main>=3){completeQuest('Recogiste maíz, papa y yuca. El maíz era el alimento más importante: arepas, mazamorra y mucho más. Ahora a sembrar.');}
+   if(quest===1&&main>=3){completeQuest('Recogiste maíz, papa y yuca. El maíz era el alimento más importante: arepas, mazamorra y mucho más.'+(planted>=3?' Ya sembraste la chagra, ¡misión siguiente!':' Ahora a sembrar.'));if(planted>=3){unlock(['Chagra','Camellón','Zenúes']);quest++;setObj();}}
+   else if(quest===2&&planted>=3){unlock(['Chagra','Camellón','Zenúes']);completeQuest('Ya habías sembrado la chagra. Los camellones ayudan a manejar el agua, y los zenúes hicieron canales gigantes.');}
    else show('🧺 ¡Recogiste '+f.n+'!',f.n==='maíz'?'El maíz era la base de la comida muisca. Palabra desbloqueada en tu glosario 🏆':'Alimento guardado en tu canasta.');}});
  }
  draw();requestAnimationFrame(step);}
 function target(){if(won)return null;return[{x:350,y:360},{x:680,y:200},{x:700,y:130},{x:hasSalt?820:790,y:hasSalt?540:260},{x:520,y:150}][quest];}
-function bohio(cx,cy){x.fillStyle='#e6cf9a';x.fillRect(cx-55,cy-10,110,58);x.fillStyle='#a9743a';x.beginPath();x.moveTo(cx-68,cy-8);x.lineTo(cx,cy-72);x.lineTo(cx+68,cy-8);x.fill();x.fillStyle='#c98d4b';x.beginPath();x.moveTo(cx-68,cy-8);x.lineTo(cx,cy-72);x.lineTo(cx+20,cy-8);x.fill();x.fillStyle='#5b3a1e';x.fillRect(cx-12,cy+12,24,36);}
+function bohio(cx,cy){
+ // paredes de bahareque visibles al frente
+ x.fillStyle='#e8d5a8';x.fillRect(cx-52,cy+6,104,42);
+ x.fillStyle='#d9be82';for(let i=0;i<7;i++)x.fillRect(cx-52+i*16,cy+6,3,42);
+ x.strokeStyle='rgba(140,100,50,.5)';x.beginPath();x.moveTo(cx-52,cy+20);x.lineTo(cx+52,cy+20);x.moveTo(cx-52,cy+34);x.lineTo(cx+52,cy+34);x.stroke();
+ // puerta de madera y ventana
+ x.fillStyle='#5b3a1e';x.fillRect(cx-13,cy+14,26,34);x.fillStyle='#7a4d26';x.fillRect(cx-10,cy+17,8,28);x.fillRect(cx+2,cy+17,8,28);
+ x.fillStyle='#ffd21f';x.fillRect(cx+6,cy+30,3,3);
+ x.fillStyle='#4a3520';x.fillRect(cx-40,cy+16,16,14);x.fillRect(cx+24,cy+16,16,14);
+ x.fillStyle='#ffe9a8';x.fillRect(cx-37,cy+19,10,8);x.fillRect(cx+27,cy+19,10,8);
+ // techo cónico de paja como el diseño original, con anillos de paja
+ const roof=[['#8a5a33',74],['#a9743a',60],['#c98d4b',46],['#dda95c',32],['#eec27a',18]];
+ roof.forEach(([c,w],i)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx-w,cy+10-i*2);x.lineTo(cx,cy-64+i*13);x.lineTo(cx+w,cy+10-i*2);x.closePath();x.fill();});
+ x.strokeStyle='rgba(90,55,20,.45)';for(let i=-5;i<=5;i++){x.beginPath();x.moveTo(cx,cy-62);x.lineTo(cx+i*13,cy+9);x.stroke();}
+ x.fillStyle='#6d4525';x.fillRect(cx-4,cy-70,8,10);}
 function tree(cx,cy){x.fillStyle='#6d4525';x.fillRect(cx-5,cy,10,26);x.fillStyle='#2f7d3c';x.beginPath();x.arc(cx,cy-16,30,0,7);x.arc(cx-24,cy,20,0,7);x.arc(cx+24,cy,20,0,7);x.fill();x.fillStyle='#3f9e50';x.beginPath();x.arc(cx-8,cy-24,16,0,7);x.fill();}
 function draw(){const camx=Math.max(0,Math.min(W-480,P.x-224)),camy=Math.max(0,Math.min(H-360,P.y-165));
  x.fillStyle='#79b657';x.fillRect(0,0,480,360);x.save();x.translate(-camx,-camy);
