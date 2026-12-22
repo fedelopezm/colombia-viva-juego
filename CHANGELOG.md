@@ -44,3 +44,5 @@
 
 ## Galería con ilustraciones detalladas (2026-12-21)
 - Ejemplo nuevo estilo: Simón Bolívar ilustrado con detalle (caballo blanco, sable, uniforme azul con charreteras doradas y banda roja) en la ficha de personajes, en vez del retrato pixelado. El juego en sí sigue en pixel art.
+
+- Ajuste de estilo galería: pixel art detallado (no ilustración realista) para mantener el lineamiento del juego. Ejemplo Bolívar actualizado.
