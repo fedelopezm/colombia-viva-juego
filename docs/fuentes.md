@@ -17,3 +17,7 @@ Contenido revisado contra estas referencias (consulta: diciembre 2026):
 
 - Policarpa Salavarrieta (hacia 1795–1817, heroína de la independencia): https://enciclopedia.banrepcultural.org/index.php?title=Policarpa_Salavarrieta&diff=29934&oldid=29696
 - Balsa Muisca y Poporo Quimbaya, Museo del Oro: https://bogotasights.com/es/guide/museos-y-cultura/gold-museum/
+
+- Próceres de la independencia (Bolívar, Santander, Nariño, Policarpa, Camilo Torres, Córdova, Girardot): https://www.senalcolombia.tv/proceres-de-la-independencia-de-colombia
+- Tisquesusa y líderes muiscas: https://historiacolombiana.com/personas/tisquesusa
+- Mujeres de la independencia (Manuela Beltrán, Antonia Santos, Manuela Sáenz, María Cano): https://enciclopedia.banrepcultural.org/index.php?title=Proyecto%3ABicentenario%2FArt%C3%ADculos&direction=prev&oldid=13179

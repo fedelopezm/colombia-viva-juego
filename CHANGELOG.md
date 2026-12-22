@@ -26,3 +26,9 @@
 ## Fix — Personajes visibles + retratos 2D (2026-12-21)
 - Corregido bug: el menú tapaba el panel de personajes/objetos.
 - Retratos pixel art 2D para los 9 personajes históricos.
+
+## Fix — Cosecha anticipada (2026-12-21)
+- Si recoges la cosecha (y siembras) antes de hablar con la abuela, esas misiones se completan solas al llegar a ellas.
+
+## To-do de personajes (2026-12-21)
+- Lista maestra de 61 personajes históricos por capítulo en docs/PERSONAJES-TODO.md (9 completos con pixel art y descripción).
