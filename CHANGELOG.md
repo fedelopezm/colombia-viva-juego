@@ -32,3 +32,6 @@
 
 ## To-do de personajes (2026-12-21)
 - Lista maestra de 61 personajes históricos por capítulo en docs/PERSONAJES-TODO.md (9 completos con pixel art y descripción).
+
+## Lote A de personajes (2026-12-21)
+- Tisquesusa, La Gaitana, Bachué, Bochica y Gonzalo Jiménez de Quesada con pixel art y biografía. Avance: 14/61.

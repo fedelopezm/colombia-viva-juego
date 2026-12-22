@@ -3,7 +3,7 @@
 Lista maestra para ir creando, personaje a personaje, su **pixel art 2D** y su **descripción/biografía** en la sección 👥 del juego.
 Formato: `- [ ] Nombre — pixel art ⬜ · descripción ⬜` · Cuando ambos estén en el juego se marca `[x]` con ✅✅.
 
-**Avance: 9 de 61 personajes completos.**
+**Avance: 14 de 61 personajes completos.**
 
 ## Capítulo 1 — Pueblos indígenas
 - [x] Los muiscas — pixel art ✅ · descripción ✅
@@ -11,16 +11,16 @@ Formato: `- [ ] Nombre — pixel art ⬜ · descripción ⬜` · Cuando ambos es
 - [x] Los zenúes — pixel art ✅ · descripción ✅
 - [x] Los quimbayas — pixel art ✅ · descripción ✅
 - [x] San Agustín y Tierradentro — pixel art ✅ · descripción ✅
-- [ ] Bachué (madre mítica muisca) — pixel art ⬜ · descripción ⬜
-- [ ] Bochica (maestro mítico muisca) — pixel art ⬜ · descripción ⬜
-- [ ] Tisquesusa (último zipa de Bacatá) — pixel art ⬜ · descripción ⬜
+- [x] Bachué (madre mítica muisca) — pixel art ✅ · descripción ✅
+- [x] Bochica (maestro mítico muisca) — pixel art ✅ · descripción ✅
+- [x] Tisquesusa (último zipa de Bacatá) — pixel art ✅ · descripción ✅
 - [ ] Nemequene (zipa) — pixel art ⬜ · descripción ⬜
 - [ ] Sagipa (zipa y general muisca) — pixel art ⬜ · descripción ⬜
 - [ ] Quemuenchatocha (zaque de Hunza/Tunja) — pixel art ⬜ · descripción ⬜
 - [ ] Aquiminzaque (último zaque) — pixel art ⬜ · descripción ⬜
 - [ ] Tundama (cacique de Duitama) — pixel art ⬜ · descripción ⬜
 - [ ] Sugamuxi (señor de Iraca/Sogamoso) — pixel art ⬜ · descripción ⬜
-- [ ] La Gaitana (cacica de Timaná, resistencia) — pixel art ⬜ · descripción ⬜
+- [x] La Gaitana (cacica de Timaná, resistencia) — pixel art ✅ · descripción ✅
 - [ ] Calarcá (cacique pijao) — pixel art ⬜ · descripción ⬜
 - [ ] Nutibara (cacique de Antioquia) — pixel art ⬜ · descripción ⬜
 - [ ] Pueblo wayuu (La Guajira, hoy) — pixel art ⬜ · descripción ⬜
@@ -29,7 +29,7 @@ Formato: `- [ ] Nombre — pixel art ⬜ · descripción ⬜` · Cuando ambos es
 - [ ] Kogui y arhuacos (Sierra Nevada, hoy) — pixel art ⬜ · descripción ⬜
 
 ## Capítulo 2 — Llegada de los españoles y conquista
-- [ ] Gonzalo Jiménez de Quesada — pixel art ⬜ · descripción ⬜
+- [x] Gonzalo Jiménez de Quesada — pixel art ✅ · descripción ✅
 - [ ] Sebastián de Belalcázar — pixel art ⬜ · descripción ⬜
 - [ ] Nikolaus Federmann — pixel art ⬜ · descripción ⬜
 - [ ] Pedro de Heredia (fundador de Cartagena) — pixel art ⬜ · descripción ⬜
