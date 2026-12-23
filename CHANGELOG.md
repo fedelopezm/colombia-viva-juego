@@ -52,3 +52,14 @@
 
 ## Landing page (2026-12-21)
 - Presentación del juego con Tailwind CSS y diseño flat moderno: hero con Bolívar, características, capítulos, personajes y cómo jugar (landing.html).
+
+## Vista previa para compartir (2026-12-21)
+- Meta Open Graph/Twitter, descripción, theme-color y favicon 🇨🇴 en landing y juego, para que el enlace se vea bien al compartirlo.
+
+## Capítulo 1 reconstruido con assets (2026-12-23)
+- Estándar visual del proyecto (docs/ESTANDAR-VISUAL.md) y plan de producción 3D por capítulo (docs/PLAN-3D-POR-CAPITULO.md).
+- Aldea con componentes pixel art: bohíos, chagra, balsa en la laguna, puesto de trueque, canasta y árboles; 8 NPCs con retrato 3D en diálogos.
+- Piso nuevo: tiles pixel de hierba, tierra, arena y agua; caminos curvos como red continua sin líneas de solape.
+- Mapa más grande (1600×1200) con cámara que sigue al jugador; protagonista: niño mensajero muisca.
+- 6 animales NPC de la región muisca (oso de anteojos, cóndor, venado, puma, armadillo, colibrí) con ficha de colección: foto 3D, peso, años de vida, altura, comida y dato curioso; contador 🐾 x/6.
+- Recortes sin halo blanco: huecos entre ramas transparentes y bordes limpios en casas, NPCs y animales.
