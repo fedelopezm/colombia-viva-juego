@@ -1,5 +1,5 @@
 <style>
-*{box-sizing:border-box}.wrap{font-family:system-ui,sans-serif;color:var(--hatch-widget-text);background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:16px;padding:10px;position:relative}
+*{box-sizing:border-box}.wrap{--esc:url("__ASSET_escenario-cap1__");font-family:system-ui,sans-serif;color:var(--hatch-widget-text);background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:16px;padding:10px;position:relative}
 canvas{width:100%;height:auto;display:block;border-radius:10px;image-rendering:pixelated;background:#79b657;touch-action:none}
 .hud{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:13px;padding:2px 2px 8px;flex-wrap:wrap;align-items:center}
 .hud button{padding:6px 10px;font-size:14px}
@@ -10,14 +10,26 @@ button{border:1px solid var(--hatch-widget-border);background:var(--hatch-widget
 button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-accent)}
 .abtn{width:76px;height:76px;border-radius:50%;font-size:17px;background:#2e7d4f;color:#fff;border-color:#2e7d4f}
 .note{font-size:12px;color:var(--hatch-widget-muted);margin-top:8px;text-align:center}
-.panel{position:absolute;left:14px;right:14px;top:52px;max-height:72%;overflow:auto;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);border:2px solid var(--hatch-widget-accent);border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:none;z-index:5}
-.panel h3{margin:0 0 6px;font-size:17px}.panel p{white-space:pre-line;margin:0 0 10px;font-size:14px;line-height:1.5}
-.panel .opts{display:grid;gap:8px}.panel .opts button{text-align:left}
-.menu{position:absolute;inset:44px 14px 120px;background:linear-gradient(180deg,rgba(255,248,220,.97),rgba(255,255,255,.97));color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:6;overflow:auto}
+.panel{position:absolute;left:12px;right:12px;top:50px;max-height:76%;overflow:auto;background:linear-gradient(180deg,#fffdf4,#f2f8ec);color:#1c2733;border:3px solid #2e7d4f;border-radius:20px;padding:16px;box-shadow:0 12px 36px rgba(20,60,35,.35);display:none;z-index:5}
+.panel h3{margin:0 0 8px;font-size:19px;color:#1e5c38}.panel p{white-space:pre-line;margin:0 0 12px;font-size:15px;line-height:1.55}
+.panel .opts{display:grid;gap:8px}.panel .opts button{text-align:left;border-radius:14px}
+.acard{text-align:center}
+.acard .badge{display:inline-block;background:#ffd54d;color:#5c4300;font-weight:800;font-size:13px;border-radius:999px;padding:5px 14px;margin-bottom:8px}
+.acard h3{font-size:26px;margin:2px 0 10px}
+.acard img.hero{width:100%;max-width:320px;border-radius:18px;border:4px solid #2e7d4f;box-shadow:0 8px 22px rgba(20,60,35,.30);display:block;margin:0 auto 12px}
+.acard .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-bottom:10px}
+.acard .chip{background:#fff;border:2px solid #cfe6c8;border-radius:14px;padding:9px 11px;font-size:14px;line-height:1.4}
+.acard .chip b{display:block;color:#2e7d4f;font-size:12px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
+.acard .dato{background:#fff3c4;border:2px dashed #e0a800;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.5;text-align:left;margin-bottom:12px}
+.acard .prog{font-weight:800;color:#1e5c38;font-size:15px;margin-bottom:6px}
+.acard .bar{height:14px;background:#dcead2;border-radius:999px;overflow:hidden;margin:0 auto 14px;max-width:320px}
+.acard .bar i{display:block;height:100%;background:linear-gradient(90deg,#43a047,#ffd54d);border-radius:999px}
+.acard .close{width:100%;max-width:320px;background:#2e7d4f;color:#fff;border-color:#2e7d4f;font-size:17px;padding:14px;border-radius:16px}
+.menu{position:absolute;inset:44px 14px 120px;background:linear-gradient(180deg,rgba(255,248,220,.86),rgba(255,255,255,.90)),var(--esc) center/cover;color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:6;overflow:auto}
 .menu h2{margin:2px 0 4px;font-size:26px}.menu p{margin:4px 0 12px;font-size:14px}
 .menu .opts{display:grid;gap:9px;max-width:340px;margin:0 auto}.menu button{font-size:16px;padding:13px}
 .menu .start{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
-.intro{position:absolute;inset:44px 14px 120px;background:linear-gradient(180deg,#bfe6f7,#eaf7dc);color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:7;display:none;overflow:auto}
+.intro{position:absolute;inset:44px 14px 120px;background:linear-gradient(180deg,rgba(191,230,247,.82),rgba(234,247,220,.88)),var(--esc) center/cover;color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:7;display:none;overflow:auto}
 .intro h3{margin:0;font-size:15px;color:#2e7d4f;letter-spacing:1px}
 .intro .scene{font-size:84px;line-height:1.25;margin:6px 0;cursor:pointer;transition:transform .15s}
 .intro .scene:active{transform:scale(1.15) rotate(-3deg)}
@@ -31,7 +43,7 @@ button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-
 <div class="wrap">
 <div class="hud"><span id="lives">❤️❤️❤️</span><span id="obj">📜 Misión: habla con la abuela 👵</span><span><button id="bquests">📜</button> <button id="bgloss">🏆</button> <button id="bpeople">👥</button> <button id="bobjects">🏺</button> <button id="home">🏠</button></span></div>
 <canvas id="c" width="480" height="360"></canvas>
-<div class="panel" id="panel"><h3 id="pt"></h3><img id="pi" alt="" style="display:none;width:100%;max-width:340px;margin:0 auto 10px;border-radius:12px"><canvas id="pc" width="168" height="168" style="display:none;margin:0 auto 10px;image-rendering:pixelated;border-radius:12px"></canvas><p id="pb"></p><div class="opts" id="po"></div></div>
+<div class="panel" id="panel"><h3 id="pt"></h3><img id="pi" alt="" style="display:none;width:100%;max-width:340px;margin:0 auto 10px;border-radius:12px"><canvas id="pc" width="168" height="168" style="display:none;margin:0 auto 10px;image-rendering:pixelated;border-radius:12px"></canvas><p id="pb"></p><div class="acard" id="acard" style="display:none"></div><div class="opts" id="po"></div></div>
 <div class="menu" id="menu"><h2>🇨🇴 Colombia Viva</h2><p><b>Aventura Pixel</b> · Explora el mapa, cumple misiones y desbloquea el glosario</p><div class="opts">
 <button class="start" id="m-start">▶ Comenzar · Capítulo 1</button>
 <button id="m-intro">📖 Introducción del capítulo</button>
@@ -48,24 +60,43 @@ button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-
 <div class="note">Flechas o WASD para caminar por el mapa · E o botón A para hablar e interactuar · 📜 misiones · 🏆 glosario y trofeos</div>
 </div>
 <script>
-const img=new Image();img.src="__SPRITE__";
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
-const W=1024,H=768;let keys={},t=0,paused=true,lives=3,quest=0,quizI=-1,won=false,hasSalt=false,planted=0;
-const P={x:150,y:430,w:26,h:30,face:1,moving:false};
-const solids=[{x:180,y:210,w:130,h:90},{x:380,y:170,w:120,h:84},{x:120,y:560,w:120,h:84},{x:760,y:430,w:150,h:64},{x:800,y:80,w:190,h:150},{x:60,y:90,w:44,h:44},{x:560,y:560,w:44,h:44},{x:900,y:600,w:44,h:44},{x:620,y:330,w:40,h:40}];
+const W=1600,H=1200;let keys={},t=0,paused=true,lives=3,quest=0,quizI=-1,won=false,hasSalt=false,planted=0;
+const P={x:417,y:678,w:26,h:30,face:1,moving:false};
+const solids=[{x:240,y:400,w:160,h:110},{x:515,y:345,w:150,h:100},{x:245,y:825,w:150,h:105},{x:800,y:880,w:200,h:110},{x:1240,y:725,w:270,h:185},{x:105,y:170,w:34,h:34},{x:745,y:135,w:34,h:34},{x:1485,y:255,w:34,h:34},{x:105,y:575,w:34,h:34},{x:1525,y:515,w:34,h:34},{x:605,y:1035,w:34,h:34},{x:135,y:1075,w:34,h:34},{x:1465,y:1035,w:34,h:34}];
+const ASSETS={bohio:'__ASSET_bohio__',chagra:'__ASSET_chagra__','balsa-laguna':'__ASSET_balsa-laguna__','puesto-trueque':'__ASSET_puesto-trueque__','canasta-alimentos':'__ASSET_canasta-alimentos__','arbol-andino':'__ASSET_arbol-andino__','npc-abuela':'__ASSET_npc-abuela__','npc-mercader':'__ASSET_npc-mercader__','npc-pescador':'__ASSET_npc-pescador__','npc-agricultora':'__ASSET_npc-agricultora__','npc-tejedora':'__ASSET_npc-tejedora__','npc-orfebre':'__ASSET_npc-orfebre__','npc-nino-mensajero':'__ASSET_npc-nino-mensajero__','npc-cacique':'__ASSET_npc-cacique__','animal-oso-anteojos':'__ASSET_animal-oso-anteojos__','animal-condor':'__ASSET_animal-condor__','animal-venado':'__ASSET_animal-venado__','animal-puma':'__ASSET_animal-puma__','animal-armadillo':'__ASSET_animal-armadillo__','animal-colibri':'__ASSET_animal-colibri__'};
+const AIMG={};for(const k in ASSETS){const i=new Image();i.src=ASSETS[k];AIMG[k]=i;}
+const TILES={hierba:'__TILE_hierba__',tierra:'__TILE_tierra__',arena:'__TILE_arena__',agua:'__TILE_agua__'};
+const TIMG={};for(const k in TILES){const i=new Image();i.src=TILES[k];TIMG[k]=i;}
+function fillTiles(name,x0,y0,x1,y1,size,ox,oy){const im=TIMG[name];if(!im||!im.complete||!im.naturalWidth)return false;
+ ox=ox||0;oy=oy||0;x.imageSmoothingEnabled=true;
+ const sx=x0-(((x0-ox)%size)+size)%size,sy=y0-(((y0-oy)%size)+size)%size;
+ for(let ty=sy;ty<y1;ty+=size)for(let tx=sx;tx<x1;tx+=size)x.drawImage(im,tx,ty,size,size);
+ x.imageSmoothingEnabled=false;return true;}
 const npcs=[
-{id:'abuela',x:350,y:360,e:'👵',name:'La abuela',color:'#8e44ad'},
-{id:'agricultor',x:700,y:300,e:'🧑‍🌾',name:'El agricultor',color:'#2e7d4f'},
-{id:'comerciante',x:820,y:540,e:'🧕',name:'La comerciante',color:'#c94f42'},
-{id:'sabio',x:520,y:150,e:'🧙',name:'El sabio',color:'#2456a6'}];
-let foods=[{x:660,y:170,e:'🌽',n:'maíz',got:false},{x:730,y:210,e:'🥔',n:'papa',got:false},{x:610,y:230,e:'🍠',n:'yuca',got:false},{x:430,y:620,e:'🫘',n:'fríjol',got:false},{x:300,y:120,e:'🎃',n:'auyama',got:false}];
-let plots=[{x:640,y:120,s:0},{x:700,y:120,s:0},{x:760,y:120,s:0}];
+{id:'abuela',x:457,y:558,e:'👵',name:'La abuela',img:'npc-abuela',face:'__NPC3D_abuela__'},
+{id:'agricultora',x:1047,y:518,e:'🧑‍🌾',name:'La agricultora',img:'npc-agricultora',face:'__NPC3D_agricultora__'},
+{id:'mercader',x:967,y:1018,e:'🧂',name:'El mercader',img:'npc-mercader',face:'__NPC3D_mercader__'},
+{id:'cacique',x:787,y:338,e:'👑',name:'El cacique',img:'npc-cacique',face:'__NPC3D_cacique__'},
+{id:'pescador',x:1132,y:758,e:'🎣',name:'El pescador',img:'npc-pescador',face:'__NPC3D_pescador__'},
+{id:'tejedora',x:587,y:718,e:'🧶',name:'La tejedora',img:'npc-tejedora',face:'__NPC3D_tejedora__'},
+{id:'orfebre',x:747,y:998,e:'✨',name:'El orfebre',img:'npc-orfebre',face:'__NPC3D_orfebre__'}];
+const animals=[
+{id:'oso-anteojos',x:330,y:205,e:'🐻',name:'Oso de anteojos',img:'animal-oso-anteojos',face:'__ANIMAL3D_oso-anteojos__',h:80,peso:'60 a 200 kilos (los machos pesan más)',vida:'20 a 25 años en libertad',donde:'Bosques andinos, entre 1.000 y 4.700 metros de altura',come:'Frutas, bromelias, miel e insectos',dato:'Es el único oso de Sudamérica. Las manchas claras de su cara son únicas en cada oso, ¡como tus huellas! Está en peligro: hay que cuidarlo.'},
+{id:'condor',x:655,y:235,e:'🦅',name:'Cóndor andino',img:'animal-condor',face:'__ANIMAL3D_condor__',h:88,fly:26,peso:'11 a 15 kilos, con alas abiertas de hasta 3,3 metros',vida:'50 años o más',donde:'Páramos y montañas altas de los Andes',come:'Animales ya muertos: así limpia la naturaleza',dato:'Es el ave nacional de Colombia. Puede planear horas y horas sin batir las alas, usando el viento.'},
+{id:'venado',x:1015,y:690,e:'🦌',name:'Venado cola blanca',img:'animal-venado',face:'__ANIMAL3D_venado__',h:74,peso:'40 a 60 kilos, más o menos',vida:'10 a 15 años',donde:'Bosques y páramos andinos, como los de la tierra muisca',come:'Hierbas, hojas y frutos',dato:'Cuando hay peligro levanta su cola blanca como una bandera para avisar a los demás. Los machos renuevan sus cuernos cada año.'},
+{id:'puma',x:1375,y:1065,e:'🐆',name:'Puma',img:'animal-puma',face:'__ANIMAL3D_puma__',h:64,peso:'30 a 70 kilos, más o menos',vida:'10 a 15 años en libertad',donde:'Desde los páramos hasta las selvas; también en la cordillera oriental, la tierra de los muiscas',come:'Caza venados y animales pequeños',dato:'Salta hasta 5 metros de alto. Es un felino grande de América que no ruge: ¡ronronea como un gato!'},
+{id:'armadillo',x:635,y:850,e:'🦔',name:'Armadillo de nueve bandas',img:'animal-armadillo',face:'__ANIMAL3D_armadillo__',h:46,peso:'3 a 6 kilos',vida:'12 a 15 años',donde:'Tierras cálidas y templadas, en los bordes del bosque',come:'Hormigas, termitas y lombrices',dato:'Su caparazón es una armadura de hueso. Con sus garras fuertes cava madrigueras en la tierra.'},
+{id:'colibri',x:1205,y:685,e:'🐦',name:'Colibrí esmeralda',img:'animal-colibri',face:'__ANIMAL3D_colibri__',h:44,fly:34,peso:'3 a 5 gramos, ¡como una moneda!',vida:'3 a 5 años',donde:'Jardines y bosques andinos, cerca de las flores',come:'Néctar de las flores; al visitarlas, las poliniza',dato:'Bate las alas 50 a 80 veces por segundo y puede volar hacia atrás. Colombia es el país con más colibríes del mundo: ¡más de 160 especies!'}];
+let discovered=new Set();
+let foods=[{x:1120,y:430,e:'🌽',n:'maíz',got:false},{x:1440,y:430,e:'🥔',n:'papa',got:false},{x:1280,y:575,e:'🍠',n:'yuca',got:false},{x:700,y:900,e:'🫘',n:'fríjol',got:false},{x:520,y:240,e:'🎃',n:'auyama',got:false}];
+let plots=[{x:1180,y:380,s:0},{x:1280,y:380,s:0},{x:1380,y:380,s:0}];
 const quests=[
 {t:'La aldea',d:'Habla con la abuela 👵 junto a los bohíos.'},
 {t:'La cosecha',d:'Recoge maíz 🌽, papa 🥔 y yuca 🍠 en la chagra (noreste).'},
 {t:'A sembrar',d:'Siembra las 3 parcelas de la chagra con el botón A.'},
-{t:'El trueque',d:'Busca la sal 🧂 junto a la laguna y llévala a la comerciante.'},
-{t:'Las preguntas del sabio',d:'Responde las 5 preguntas del sabio 🧙. ¡Cuida tus 3 vidas!'}];
+{t:'El trueque',d:'Busca la sal 🧂 junto a la laguna y llévala al mercader.'},
+{t:'Las preguntas del cacique',d:'Responde las 5 preguntas del cacique 👑. ¡Cuida tus 3 vidas!'}];
 const glossary={
 'Bohío':'Casa de bahareque (caña y barro) con techo de paja.',
 'Laguna sagrada':'Para los muiscas, las lagunas eran lugares sagrados que había que cuidar.',
@@ -86,10 +117,10 @@ const quiz=[
 function hearts(){document.getElementById('lives').textContent='❤️'.repeat(Math.max(0,lives))||'💔';}
 function setObj(){document.getElementById('obj').textContent=won?'⭐ ¡Capítulo completado!':'📜 '+quests[Math.min(quest,4)].d;}
 function unlock(names){names.forEach(n=>unlocked.add(n));}
-function show(title,body,opts){paused=true;document.getElementById('menu').style.display='none';document.getElementById('pc').style.display='none';document.getElementById('pi').style.display='none';const p=document.getElementById('panel');p.style.display='block';p.scrollTop=0;document.getElementById('pt').textContent=title;document.getElementById('pb').textContent=body;const o=document.getElementById('po');o.innerHTML='';(opts||[['Seguir',closePanel]]).forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;o.appendChild(b);});}
+function show(title,body,opts,face,big){paused=true;document.getElementById('acard').style.display='none';document.getElementById('pt').style.display='';document.getElementById('pb').style.display='';document.getElementById('menu').style.display='none';document.getElementById('pc').style.display='none';const pi=document.getElementById('pi');if(face){pi.src=face;pi.style.display='block';pi.style.maxWidth=big?'320px':'168px';pi.style.borderRadius=big?'16px':'50%';pi.style.border='3px solid #2e7d4f';}else pi.style.display='none';const p=document.getElementById('panel');p.style.display='block';p.scrollTop=0;document.getElementById('pt').textContent=title;document.getElementById('pb').textContent=body;const o=document.getElementById('po');o.innerHTML='';(opts||[['Seguir',closePanel]]).forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;o.appendChild(b);});}
 function closePanel(){document.getElementById('panel').style.display='none';if(document.getElementById('menu').style.display==='none')paused=false;}
-function completeQuest(msg){quest++;setObj();show('🏆 ¡Misión completada!',msg+'\n\nTrofeos: '+'⭐'.repeat(quest)+' · Nuevas palabras en tu glosario 🏆');}
-function restart(msg){lives=3;quest=0;won=false;hasSalt=false;planted=0;unlocked=new Set();foods.forEach(f=>f.got=false);plots.forEach(p=>p.s=0);P.x=150;P.y=430;hearts();setObj();show('🔄 El capítulo vuelve a comenzar',msg);}
+function completeQuest(msg,face){quest++;setObj();show('🏆 ¡Misión completada!',msg+'\n\nTrofeos: '+'⭐'.repeat(quest)+' · Nuevas palabras en tu glosario 🏆',null,face);}
+function restart(msg){lives=3;quest=0;won=false;hasSalt=false;planted=0;unlocked=new Set();foods.forEach(f=>f.got=false);plots.forEach(p=>p.s=0);P.x=417;P.y=678;hearts();setObj();show('🔄 El capítulo vuelve a comenzar',msg);}
 
 const characters=[
 {e:'🌱',n:'Los muiscas',art:'muisca',img:'__IMG_muiscas__',era:'Cap. 1 · Altiplano cundiboyacense',bio:'Pueblo indígena de las montañas frías de Cundinamarca y Boyacá. Vivían en bohíos, cultivaban papa y maíz, tejían mantas de algodón y comerciaban con sal de Zipaquirá y Nemocón. Para ellos las lagunas eran sagradas.',dato:'La Balsa Muisca cuenta la ceremonia que dio origen a la leyenda de El Dorado.'},
@@ -151,10 +182,10 @@ function drawPortrait(kind){const c=document.getElementById('pc'),g=c.getContext
 function gallery(kind,fromMenu){const items=kind==='people'?characters:objects;
  show(kind==='people'?'👥 Personajes históricos':'🏺 Objetos históricos',
  kind==='people'?'Toca un personaje para leer su biografía.':'Toca un objeto para conocer su historia.',
- [...items.map(it=>[it.e+' '+it.n,()=>{show(it.e+' '+it.n,it.era+'\n\n'+it.bio+'\n\n💡 Dato curioso: '+it.dato,[['⬅ Volver a la lista',()=>gallery(kind,fromMenu)]]);if(it.img){const im=document.getElementById('pi');im.src=it.img;im.style.display='block';}else if(it.art)drawPortrait(it.art);}]),
+ [...items.map(it=>[it.e+' '+it.n,()=>{show(it.e+' '+it.n,it.era+'\n\n'+it.bio+'\n\n💡 Dato curioso: '+it.dato,[['⬅ Volver a la lista',()=>gallery(kind,fromMenu)]]);if(it.img){const im=document.getElementById('pi');im.src=it.img;im.style.display='block';im.style.maxWidth='340px';im.style.borderRadius='12px';im.style.border='none';}else if(it.art)drawPortrait(it.art);}]),
   ['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
 function questLog(fromMenu){const lines=quests.map((q,i)=>(i<quest||won?'✅':i===quest?'▶️':'🔒')+' '+(i+1)+'. '+q.t+' — '+q.d).join('\n');show('📜 Misiones del Capítulo 1',lines,[['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
-function glossLog(fromMenu){const lines=Object.entries(glossary).map(([k,v])=>unlocked.has(k)?'🏆 '+k+': '+v:'🔒 ??? — sigue explorando para desbloquearlo').join('\n');show('🏆 Glosario y trofeos ('+unlocked.size+'/'+Object.keys(glossary).length+')','Trofeos de misiones: '+'⭐'.repeat(quest)+(quest?'':'—')+'\n\n'+lines,[['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
+function glossLog(fromMenu){const lines=Object.entries(glossary).map(([k,v])=>unlocked.has(k)?'🏆 '+k+': '+v:'🔒 ??? — sigue explorando para desbloquearlo').join('\n');show('🏆 Glosario y trofeos ('+unlocked.size+'/'+Object.keys(glossary).length+')','Trofeos de misiones: '+'⭐'.repeat(quest)+(quest?'':'—')+'\nAnimales descubiertos: 🐾 '+discovered.size+'/6'+(discovered.size<6?' — busca los 🐾 en el mapa y toca A junto a cada animal.':' ¡Los encontraste todos! 🎉')+'\n\n'+lines,[['Cerrar',()=>{closePanel();if(fromMenu)openMenu();}]]);}
 function near(o,d){return Math.hypot(P.x+13-(o.x+13),P.y+15-(o.y+15))<(d||58);}
 function interact(){if(paused)return;
  const plot=plots.find(p=>Math.hypot((P.x+13)-p.x,(P.y+15)-p.y)<72);
@@ -164,22 +195,41 @@ function interact(){if(paused)return;
    else show('🌱 ¡Sembrado!','Parcelas sembradas: '+planted+'/3. Acércate a otra parcela 🕳️ y pulsa A otra vez.');}
   else show('🌱 Ya sembraste aquí','Esta parcela ya tiene su semilla ('+planted+'/3). Busca otra parcela 🕳️ en la chagra.');
   return;}
+ if(quest===3&&!hasSalt&&Math.hypot(P.x-1162,P.y-915)<72){hasSalt=true;unlock(['Sal']);show('🧂 ¡Encontraste la sal!','La sal de Zipaquirá y Nemocón era un tesoro para el trueque. Llévala al mercader en el mercado, al suroeste de la laguna.',null,npcs.find(n=>n.id==='pescador').face);return;}
  const npc=npcs.find(n=>near(n,72));
  if(npc){talk(npc);return;}
- if(quest===3&&!hasSalt&&Math.hypot(P.x-790,P.y-260)<58){hasSalt=true;unlock(['Sal']);show('🧂 ¡Encontraste la sal!','La sal de Zipaquirá y Nemocón era un tesoro para el trueque. Llévala a la comerciante en el mercado (sureste).');return;}
- show('💬 Explora el mapa','Sigue el signo ❗ amarillo: marca tu misión actual. Revisa 📜 para ver tus misiones y 🏆 para tu glosario.');}
-function talk(npc){
+ const an=animals.find(a=>near(a,78));
+ if(an){animalCard(an);return;}
+ show('💬 Explora el mapa','Sigue el signo ❗ amarillo: marca tu misión actual. Y si ves un 🐾, acércate: es un animal de esta tierra, toca A para conocerlo.');}
+function animalCard(a){const nuevo=!discovered.has(a.id);discovered.add(a.id);paused=true;document.getElementById('menu').style.display='none';
+ document.getElementById('pt').style.display='none';document.getElementById('pb').style.display='none';document.getElementById('pi').style.display='none';document.getElementById('pc').style.display='none';document.getElementById('po').innerHTML='';
+ const c=document.getElementById('acard');c.style.display='block';
+ const chip=(ic,lab,val)=>'<div class="chip"><b>'+ic+' '+lab+'</b>'+val+'</div>';
+ c.innerHTML=(nuevo?'<span class="badge">🎉 ¡Animal nuevo descubierto!</span>':'<span class="badge">🐾 Animal de la tierra muisca</span>')
+  +'<h3>'+a.e+' '+a.name+'</h3><img class="hero" alt="'+a.name+'" src="'+a.face+'">'
+  +'<div class="chips">'+chip('⚖️','Peso',a.peso)+chip('🎂','Vive',a.vida)+chip('⛰️','Dónde vive',a.donde)+chip('🍽️','Come',a.come)+'</div>'
+  +'<div class="dato">💡 <b>Dato curioso:</b> '+a.dato+'</div>'
+  +'<div class="prog">🐾 Animales descubiertos: '+discovered.size+'/6 '+'⭐'.repeat(discovered.size)+'☆'.repeat(6-discovered.size)+'</div>'
+  +'<div class="bar"><i style="width:'+Math.round(discovered.size/6*100)+'%"></i></div>'
+  +'<button class="close" id="acard-close">Seguir explorando ➡</button>';
+ const p=document.getElementById('panel');p.style.display='block';p.scrollTop=0;
+ document.getElementById('acard-close').onclick=closePanel;}
+function talk(npc){const F=npc.face;
  if(npc.id==='abuela'){if(quest===0){unlock(['Bohío','Laguna sagrada']);const main=foods.slice(0,3).filter(v=>v.got).length;
-   if(main>=3&&planted>=3){unlock(['Maíz','Chagra','Camellón','Zenúes']);quest=3;setObj();show('🏆 ¡Misiones completadas!','La abuela te contó cómo vivían en bohíos. Y como ya recogiste la cosecha y sembraste la chagra, saltas directo al trueque: busca la sal junto a la laguna.');}
-   else if(main>=3){unlock(['Maíz']);quest=2;setObj();show('🏆 ¡Misiones completadas!','La abuela te contó cómo vivían en bohíos. Y ya traías maíz, papa y yuca, así que la cosecha quedó hecha: ahora a sembrar la chagra.');}
-   else completeQuest('La abuela te contó: vivían en bohíos de bahareque y techo de paja, cerca del agua, y cuidaban las lagunas sagradas. Ahora ayuda con la cosecha en la chagra.');}else show('👵 La abuela','Recuerda: bohíos de bahareque, mantas de algodón y lagunas sagradas. Tu misión está en 📜.');}
- else if(npc.id==='agricultor'){if(quest<2)show('🧑‍🌾 El agricultor','Primero termina tu misión actual. La chagra está aquí, al noreste.');else if(quest===2)show('🧑‍🌾 El agricultor','Siembra las 3 parcelas de arriba con el botón A. En la chagra todo crece junto y se cuida la tierra.');else show('🧑‍🌾 El agricultor','El maíz, la papa y la yuca nos alimentan. ¡Buen trabajo en la chagra!');}
- else if(npc.id==='comerciante'){if(quest===3&&hasSalt){unlock(['Trueque','Manta de algodón']);completeQuest('¡Trueque hecho! Cambiaste la sal por una manta de algodón. Sin monedas, los pueblos intercambiaban lo que cada clima les daba. Ahora busca al sabio.');}else if(quest===3)show('🧕 La comerciante','Te cambio una manta de algodón por sal 🧂. Búscala junto a la laguna, al este.');else show('🧕 La comerciante','En el mercado hacemos trueque: sal, mantas y alimentos de tierras calientes y frías.');}
- else if(npc.id==='sabio'){if(quest<4)show('🧙 El sabio','Completa primero tus misiones, joven exploradora. Cuando estés lista, te haré 5 preguntas.');else if(!won){quizI=0;ask();}else show('🧙 El sabio','Ya demostraste lo que aprendiste. ¡El Capítulo 2 te espera pronto!');}}
-function ask(){const q=quiz[quizI];show('❓ Pregunta '+(quizI+1)+' de 5',q.q,q.o.map((o,i)=>[o,()=>answer(i)]));}
+   if(main>=3&&planted>=3){unlock(['Maíz','Chagra','Camellón','Zenúes']);quest=3;setObj();show('🏆 ¡Misiones completadas!','La abuela te contó cómo vivían en bohíos. Y como ya recogiste la cosecha y sembraste la chagra, saltas directo al trueque: busca la sal junto a la laguna.',null,F);}
+   else if(main>=3){unlock(['Maíz']);quest=2;setObj();show('🏆 ¡Misiones completadas!','La abuela te contó cómo vivían en bohíos. Y ya traías maíz, papa y yuca, así que la cosecha quedó hecha: ahora a sembrar la chagra.',null,F);}
+   else completeQuest('La abuela te contó: vivían en bohíos de bahareque y techo de paja, cerca del agua, y cuidaban las lagunas sagradas. Ahora ayuda con la cosecha en la chagra.',F);}else show('👵 La abuela','Recuerda: bohíos de bahareque, mantas de algodón y lagunas sagradas. Tu misión ahora: '+quests[Math.min(quest,4)].d+' Sigue el ❗ amarillo.',null,F);}
+ else if(npc.id==='agricultora'){if(quest<2)show('🌽 La agricultora','Primero termina tu misión actual. La chagra está aquí, al noreste.',null,F);else if(quest===2)show('🌽 La agricultora','Siembra las 3 parcelas de arriba con el botón A. En la chagra todo crece junto y se cuida la tierra.',null,F);else show('🌽 La agricultora','El maíz, la papa y la yuca nos alimentan. ¡Buen trabajo en la chagra!',null,F);}
+ else if(npc.id==='mercader'){if(quest===3&&hasSalt){unlock(['Trueque','Manta de algodón']);completeQuest('¡Trueque hecho! Cambiaste la sal por una manta de algodón. Sin monedas, los pueblos intercambiaban lo que cada clima les daba. Ahora busca al cacique.',F);}else if(quest===3)show('🧂 El mercader','Te cambio una manta de algodón por sal 🧂. Búscala junto a la laguna, al este.',null,F);else show('🧂 El mercader','En el mercado hacemos trueque: sal, mantas y alimentos de tierras calientes y frías.',null,F);}
+ else if(npc.id==='pescador'){unlock(['Laguna sagrada']);show('🎣 El pescador',quest===3&&!hasSalt?'La sal está aquí cerquita, junto a la laguna 🧂. La laguna es sagrada: la cuidamos y ella nos da peces. ¿Ves la balsa dorada? Cuenta la ceremonia del cacique en la laguna de Guatavita.':'Pesco en la laguna sagrada y cuido sus aguas. La balsa dorada que flota ahí recuerda la ceremonia muisca de El Dorado en Guatavita.',null,F);}
+ else if(npc.id==='tejedora'){unlock(['Manta de algodón']);show('🧶 La tejedora','Tejo mantas de algodón con dibujos de nuestra tierra. Abrigan en el frío de la montaña y sirven para el trueque con pueblos de tierra caliente.',null,F);}
+ else if(npc.id==='orfebre'){show('✨ El orfebre','Trabajo el oro con la técnica de la cera perdida: poporos, narigueras y pectorales. La Balsa Muisca, con sus once personajes de oro, es nuestra obra más famosa.',null,F);}
+
+ else if(npc.id==='cacique'){if(quest<4)show('👑 El cacique','Bienvenido a mi aldea, joven mensajero. Ayuda a mi pueblo con las misiones y, cuando estés listo, te haré 5 preguntas. Tu misión: '+quests[Math.min(quest,4)].d,null,F);else if(!won){quizI=0;ask();}else show('👑 El cacique','Ya demostraste lo que aprendiste. ¡El Capítulo 2 te espera pronto!',null,F);}}
+function ask(){const q=quiz[quizI];show('❓ Pregunta '+(quizI+1)+' de 5',q.q,q.o.map((o,i)=>[o,()=>answer(i)]),npcs.find(n=>n.id==='cacique').face);}
 function answer(i){const q=quiz[quizI];
- if(i===q.a){quizI++;if(quizI>=quiz.length){won=true;quest=5;setObj();show('⭐ ¡Capítulo 1 completado!','Completaste todas las misiones y preguntas. Dato importante: los pueblos indígenas no desaparecieron; hoy en Colombia viven más de 100 pueblos indígenas con sus lenguas y culturas.\n\nRevisa tu glosario 🏆: desbloqueaste '+unlocked.size+' de '+Object.keys(glossary).length+' palabras.',[['Jugar otra vez',()=>restart('Repite la aventura y desbloquea todo el glosario.')],['Ver mi glosario 🏆',()=>glossLog(false)]]);}else show('✅ ¡Muy bien!','Respuesta correcta. Te quedan '+lives+' vida(s) ❤️',[['Siguiente pregunta',ask]]);}
- else{lives--;hearts();if(lives<=0)restart('Perdiste tus 3 vidas en las preguntas del sabio. Explora de nuevo, cumple las misiones y vuelve a intentarlo.');else{quizI++;const last=quizI>=quiz.length;show('💔 Esa no era','La respuesta correcta era: '+q.o[q.a]+'. Te queda'+(lives===1?' 1 vida':'n '+lives+' vidas')+'.',last?[['Terminar',()=>{won=true;quest=5;setObj();show('⭐ ¡Capítulo 1 completado!','Terminaste con '+lives+' vida(s). Repite la aventura para ganar las 3 y completar el glosario 🏆.',[['Jugar otra vez',()=>restart('¡A por la partida perfecta!')]]);}]]:[['Siguiente pregunta',ask]]);}}}
+ if(i===q.a){quizI++;if(quizI>=quiz.length){won=true;quest=5;setObj();show('⭐ ¡Capítulo 1 completado!','Completaste todas las misiones y preguntas. Dato importante: los pueblos indígenas no desaparecieron; hoy en Colombia viven más de 100 pueblos indígenas con sus lenguas y culturas.\n\nRevisa tu glosario 🏆: desbloqueaste '+unlocked.size+' de '+Object.keys(glossary).length+' palabras.',[['Jugar otra vez',()=>restart('Repite la aventura y desbloquea todo el glosario.')],['Ver mi glosario 🏆',()=>glossLog(false)]],npcs.find(n=>n.id==='cacique').face);}else show('✅ ¡Muy bien!','Respuesta correcta. Te quedan '+lives+' vida(s) ❤️',[['Siguiente pregunta',ask]],npcs.find(n=>n.id==='cacique').face);}
+ else{lives--;hearts();if(lives<=0)restart('Perdiste tus 3 vidas en las preguntas del cacique. Explora de nuevo, cumple las misiones y vuelve a intentarlo.');else{quizI++;const last=quizI>=quiz.length;show('💔 Esa no era','La respuesta correcta era: '+q.o[q.a]+'. Te queda'+(lives===1?' 1 vida':'n '+lives+' vidas')+'.',last?[['Terminar',()=>{won=true;quest=5;setObj();show('⭐ ¡Capítulo 1 completado!','Terminaste con '+lives+' vida(s). Repite la aventura para ganar las 3 y completar el glosario 🏆.',[['Jugar otra vez',()=>restart('¡A por la partida perfecta!')]]);}]]:[['Siguiente pregunta',ask]]);}}}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(k.startsWith('arrow'))e.preventDefault();if(k==='e'||k===' ')interact();});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function hold(id,k){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));}
@@ -193,7 +243,7 @@ const INTROS={1:{title:'CAPÍTULO 1 · LOS PUEBLOS INDÍGENAS',slides:[
 {scene:'🛖👵🌅',t:'Vivían en aldeas',p:'Sus casas se llamaban bohíos: paredes de bahareque y techo de paja, cerca del agua.',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: bohío = casa indígena de paja.'},
 {scene:'🌽🥔🍠',t:'Cultivaban su comida',p:'En la chagra sembraban maíz, papa y yuca. ¡El maíz era su alimento favorito!',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: chagra = la huerta donde siembran.'},
 {scene:'🧂🔁🧶',t:'Intercambiaban sin dinero',p:'No usaban monedas: cambiaban sal por mantas, oro por comida. Eso es el trueque.',w:'👆 Toca para descubrir',r:'⭐ Palabra nueva: trueque = cambiar una cosa por otra.'},
-{scene:'⭐❤️❤️❤️',t:'¡Tu aventura comienza!',p:'Ayuda en la aldea, cumple 5 misiones y responde las preguntas del sabio. Tienes 3 corazones.',w:'👆 Toca para descubrir',r:'🏆 Cada misión te da una estrella y palabras para tu glosario.'}]}};
+{scene:'⭐❤️❤️❤️',t:'¡Tu aventura comienza!',p:'Ayuda en la aldea, cumple 5 misiones y responde las preguntas del cacique. Tienes 3 corazones.',w:'👆 Toca para descubrir',r:'🏆 Cada misión te da una estrella y palabras para tu glosario.'}]}};
 let introChapter=1,introI=0,introDone=null;
 function renderIntro(){const it=INTROS[introChapter],sl=it.slides[introI];
  document.getElementById('i-chapter').textContent=it.title;
@@ -233,7 +283,7 @@ function checkProgress(){
  if(quest===2&&planted>=3){unlock(['Chagra','Camellón','Zenúes']);completeQuest('Ya habías sembrado la chagra. Los camellones ayudan a manejar el agua, y los zenúes hicieron canales gigantes contra las inundaciones.');return true;}
  return false;}
 function step(){t++;
- if(!paused&&checkProgress()){}else if(!paused){let dx=0,dy=0;if(keys.left||keys.arrowleft||keys.a)dx-=2.6;if(keys.right||keys.arrowright||keys.d)dx+=2.6;if(keys.up||keys.arrowup||keys.w)dy-=2.6;if(keys.down||keys.arrowdown||keys.s)dy+=2.6;
+ if(!paused&&checkProgress()){}else if(!paused){let dx=0,dy=0;if(keys.left||keys.arrowleft||keys.a)dx-=3.4;if(keys.right||keys.arrowright||keys.d)dx+=3.4;if(keys.up||keys.arrowup||keys.w)dy-=3.4;if(keys.down||keys.arrowdown||keys.s)dy+=3.4;
  P.moving=!!(dx||dy);if(dx)P.face=dx>0?1:-1;
  if(!collide(P.x+dx,P.y))P.x+=dx;if(!collide(P.x,P.y+dy))P.y+=dy;
  foods.forEach(f=>{if(!f.got&&Math.hypot(P.x-f.x,P.y-f.y)<34){f.got=true;if(f.n==='maíz')unlock(['Maíz']);const main=foods.slice(0,3).filter(v=>v.got).length;
@@ -242,50 +292,118 @@ function step(){t++;
    else show('🧺 ¡Recogiste '+f.n+'!',f.n==='maíz'?'El maíz era la base de la comida muisca. Palabra desbloqueada en tu glosario 🏆':'Alimento guardado en tu canasta.');}});
  }
  draw();requestAnimationFrame(step);}
-function target(){if(won)return null;return[{x:350,y:360},{x:680,y:200},{x:700,y:130},{x:hasSalt?820:790,y:hasSalt?540:260},{x:520,y:150}][quest];}
-function bohio(cx,cy){
- // paredes de bahareque visibles al frente
- x.fillStyle='#e8d5a8';x.fillRect(cx-52,cy+6,104,42);
- x.fillStyle='#d9be82';for(let i=0;i<7;i++)x.fillRect(cx-52+i*16,cy+6,3,42);
- x.strokeStyle='rgba(140,100,50,.5)';x.beginPath();x.moveTo(cx-52,cy+20);x.lineTo(cx+52,cy+20);x.moveTo(cx-52,cy+34);x.lineTo(cx+52,cy+34);x.stroke();
- // puerta de madera y ventana
- x.fillStyle='#5b3a1e';x.fillRect(cx-13,cy+14,26,34);x.fillStyle='#7a4d26';x.fillRect(cx-10,cy+17,8,28);x.fillRect(cx+2,cy+17,8,28);
- x.fillStyle='#ffd21f';x.fillRect(cx+6,cy+30,3,3);
- x.fillStyle='#4a3520';x.fillRect(cx-40,cy+16,16,14);x.fillRect(cx+24,cy+16,16,14);
- x.fillStyle='#ffe9a8';x.fillRect(cx-37,cy+19,10,8);x.fillRect(cx+27,cy+19,10,8);
- // techo cónico de paja como el diseño original, con anillos de paja
- const roof=[['#8a5a33',74],['#a9743a',60],['#c98d4b',46],['#dda95c',32],['#eec27a',18]];
- roof.forEach(([c,w],i)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx-w,cy+10-i*2);x.lineTo(cx,cy-64+i*13);x.lineTo(cx+w,cy+10-i*2);x.closePath();x.fill();});
- x.strokeStyle='rgba(90,55,20,.45)';for(let i=-5;i<=5;i++){x.beginPath();x.moveTo(cx,cy-62);x.lineTo(cx+i*13,cy+9);x.stroke();}
- x.fillStyle='#6d4525';x.fillRect(cx-4,cy-70,8,10);}
-function tree(cx,cy){x.fillStyle='#6d4525';x.fillRect(cx-5,cy,10,26);x.fillStyle='#2f7d3c';x.beginPath();x.arc(cx,cy-16,30,0,7);x.arc(cx-24,cy,20,0,7);x.arc(cx+24,cy,20,0,7);x.fill();x.fillStyle='#3f9e50';x.beginPath();x.arc(cx-8,cy-24,16,0,7);x.fill();}
+function target(){if(won)return null;return[{x:457,y:558},{x:1280,y:430},{x:1280,y:380},{x:hasSalt?967:1162,y:hasSalt?1018:915},{x:787,y:338}][quest];}
+function drawAsset(name,cx,bottom,w){const im=AIMG[name];if(!im||!im.complete||!im.naturalWidth)return 0;const h=w*im.naturalHeight/im.naturalWidth;x.imageSmoothingEnabled=true;x.drawImage(im,cx-w/2,bottom-h,w,h);x.imageSmoothingEnabled=false;return h;}
+function pill(cx,cy,text){x.font='bold 11px system-ui';const w=x.measureText(text).width+14;x.fillStyle='rgba(255,247,221,.92)';x.strokeStyle='rgba(46,125,79,.7)';x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,cy-10,w,19,9);else x.rect(cx-w/2,cy-10,w,19);x.fill();x.stroke();x.fillStyle='#24402c';x.textAlign='center';x.fillText(text,cx,cy+3);x.textAlign='left';}
+const deco=[];{let seed=1234567;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+ for(let i=0;i<560;i++)deco.push({x:20+rnd()*1560,y:20+rnd()*1160,k:rnd()});}
+let tierraPat=null;
+function pathNetwork(){
+ const routes=[
+  [[430,720],[620,680],[760,560],[800,440]],
+  [[760,560],[940,500],[1080,470],[1215,465]],
+  [[760,560],[940,640],[1080,735],[1175,805]],
+  [[760,560],[820,765],[875,945],[935,1045]],
+  [[430,720],[520,905],[680,1015],[855,1055]],
+  [[800,440],[985,385],[1125,425]],
+  [[980,1055],[1120,985],[1175,915]]];
+ const trace=()=>{x.beginPath();routes.forEach(r=>{x.moveTo(r[0][0],r[0][1]);
+  for(let i=1;i<r.length-1;i++){const mx=(r[i][0]+r[i+1][0])/2,my=(r[i][1]+r[i+1][1])/2;
+   x.quadraticCurveTo(r[i][0],r[i][1],mx,my);}
+  x.lineTo(r[r.length-1][0],r[r.length-1][1]);});};
+ x.lineJoin='round';x.lineCap='round';
+ trace();x.strokeStyle='#a97c46';x.lineWidth=64;x.stroke();
+ [[450,685,200,115],[900,1025,240,125],[760,560,125,85]].forEach(([cx,cy,rx,ry])=>{
+  x.save();x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.clip();
+  if(!fillTiles('tierra',cx-rx,cy-ry,cx+rx,cy+ry,150)){x.fillStyle='#d9b57c';x.fillRect(cx-rx,cy-ry,rx*2,ry*2);}
+  x.restore();});
+ trace();
+ const im=TIMG.tierra;let pat=null;
+ if(im&&im.complete&&im.naturalWidth){
+  if(!tierraPat){const c=document.createElement('canvas');c.width=c.height=150;
+   c.getContext('2d').drawImage(im,0,0,150,150);tierraPat=x.createPattern(c,'repeat');}
+  pat=tierraPat;}
+ x.strokeStyle=pat||'#d9b57c';x.lineWidth=54;x.stroke();}
 function draw(){const camx=Math.max(0,Math.min(W-480,P.x-224)),camy=Math.max(0,Math.min(H-360,P.y-165));
- x.fillStyle='#79b657';x.fillRect(0,0,480,360);x.save();x.translate(-camx,-camy);
- for(let gy=0;gy<H;gy+=32)for(let gx=0;gx<W;gx+=32){if(((gx+gy)/32)%2===0){x.fillStyle='rgba(255,255,255,.06)';x.fillRect(gx,gy,32,32);}}
- x.fillStyle='#d9c08a';x.fillRect(120,400,760,42);x.fillRect(320,140,44,560);x.fillRect(620,120,44,430);x.fillRect(320,600,560,40);
- // laguna
- x.fillStyle='#57b6e8';x.beginPath();x.ellipse(895,155,105,78,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.fillRect(830,130,80,6);x.fillRect(870,175,90,6);
- x.font='15px serif';x.fillText('💧 Laguna sagrada',820,245);
- if(quest===3&&!hasSalt){x.font='26px serif';x.fillText('🧂',778,268+Math.sin(t/10)*3);}
- bohio(245,255);bohio(440,215);bohio(180,605);
- tree(82,120);tree(582,590);tree(922,630);tree(640,360);tree(90,330);tree(960,330);
- // chagra
- x.fillStyle='#8a5a33';x.fillRect(590,95,230,160);x.fillStyle='#a9743a';for(let i=0;i<6;i++)x.fillRect(590,105+i*26,230,10);
- plots.forEach(p=>{x.fillStyle='#6d4525';x.fillRect(p.x-24,p.y-14,48,34);x.font='22px serif';x.fillText(p.s?'🌱':'🕳️',p.x-12,p.y+10);});
- x.fillStyle='#fff7dd';x.font='bold 13px system-ui';x.fillText('🌱 La chagra',640,88);
- // mercado
- [790,880].forEach((mx,i)=>{x.fillStyle='#8a5a33';x.fillRect(mx-45,470,90,10);x.fillStyle=i?'#c94f42':'#2e7f86';x.beginPath();x.moveTo(mx-55,470);x.lineTo(mx,432);x.lineTo(mx+55,470);x.fill();x.font='18px serif';x.fillText(i?'🧂🧶':'🌽🥔',mx-24,468);});
- x.fillStyle='#fff7dd';x.font='bold 13px system-ui';x.fillText('🧺 Mercado del trueque',760,425);
- foods.forEach(f=>{if(f.got)return;x.font='26px serif';x.fillText(f.e,f.x-13,f.y+8+Math.sin(t/11+f.x)*3);});
- npcs.forEach(n=>{x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(n.x+13,n.y+40,15,5,0,0,7);x.fill();x.fillStyle=n.color;x.fillRect(n.x+2,n.y+16,22,24);x.fillStyle='#e0aa7e';x.beginPath();x.arc(n.x+13,n.y+9,10,0,7);x.fill();x.font='17px serif';x.fillText(n.e,n.x+3,n.y-4);});
- const tg=target();if(tg){const bob=Math.sin(t/8)*4;x.fillStyle='#ffd21f';x.beginPath();x.arc(tg.x+13,tg.y-34+bob,13,0,7);x.fill();x.fillStyle='#7a4d00';x.font='bold 17px system-ui';x.textAlign='center';x.fillText('!',tg.x+13,tg.y-28+bob);x.textAlign='left';}
- let fr=P.moving?(Math.floor(t/8)%2)+1:0;
- x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(P.x+13,P.y+42,15,5,0,0,7);x.fill();
- x.save();x.translate(P.x+13,P.y);x.scale(P.face,1);if(img.complete)x.drawImage(img,fr*40,0,40,56,-22,-16,44,62);x.restore();
+ x.fillStyle='#69ab4e';x.fillRect(0,0,480,360);
+ x.save();x.translate(-camx,-camy);
+ // piso: tile de hierba pixel art + variación de tono por zonas
+ if(!fillTiles('hierba',camx,camy,camx+480,camy+360,170)){
+  const grd=x.createLinearGradient(0,camy,0,camy+360);grd.addColorStop(0,'#8fce6a');grd.addColorStop(1,'#69ab4e');
+  x.fillStyle=grd;x.fillRect(camx,camy,480,360);}
+ [[420,620,430,230,'rgba(255,240,170,.10)'],[1150,900,460,240,'rgba(30,90,40,.12)'],[850,300,430,200,'rgba(255,255,255,.07)'],[350,1050,400,180,'rgba(30,90,40,.10)'],[1300,380,380,200,'rgba(255,240,170,.08)']].forEach(([zx,zy,zw,zh,zc])=>{
+  x.fillStyle=zc;x.beginPath();x.ellipse(zx,zy,zw,zh,0,0,7);x.fill();});
+ deco.forEach(d=>{if(d.k>.8){x.fillStyle=d.k<.9?'rgba(255,215,232,.9)':'rgba(255,243,176,.9)';x.beginPath();x.arc(d.x,d.y,2.4,0,7);x.fill();}});
+ // caminos: UNA red continua (un solo trazo por capa, sin bordes donde se cruzan)
+ pathNetwork();
+ // laguna sagrada
+ x.save();x.beginPath();x.ellipse(1370,825,187,142,0,0,7);x.clip();
+ if(!fillTiles('arena',1183,683,1557,967,150)){x.fillStyle='#e8d29a';x.fillRect(1183,683,374,284);}
+ x.restore();
+ x.save();x.beginPath();x.ellipse(1370,820,175,130,0,0,7);x.clip();
+ if(!fillTiles('agua',1195,690,1545,950,150,(t/3)%150,(t/7)%150)){
+  const wg=x.createRadialGradient(1330,770,10,1370,820,175);wg.addColorStop(0,'#8fd8f2');wg.addColorStop(.6,'#4db3e6');wg.addColorStop(1,'#2b8fc4');
+  x.fillStyle=wg;x.fillRect(1195,690,350,260);}
+ const wg2=x.createRadialGradient(1370,820,60,1370,820,185);wg2.addColorStop(0,'rgba(255,255,255,0)');wg2.addColorStop(1,'rgba(10,70,110,.28)');
+ x.fillStyle=wg2;x.fillRect(1195,690,350,260);
+ x.restore();
+ x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;x.beginPath();x.ellipse(1370,820,175,130,0,0,7);x.stroke();
+ x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=2.5;
+ for(let i=0;i<6;i++){const sx=1260+((i*61+t/2)%190),sy=740+i*30;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+26,sy);x.stroke();}
+ x.strokeStyle='#3f8f4f';for(let i=0;i<11;i++){const rx=1225+i*29;x.beginPath();x.moveTo(rx,938);x.lineTo(rx-3,916);x.moveTo(rx+6,940);x.lineTo(rx+10,918);x.stroke();}
+ drawAsset('balsa-laguna',1370,892+Math.sin(t/16)*3,225);
+ pill(1370,992,'💧 Laguna sagrada');
+ if(quest===3&&!hasSalt){x.font='28px serif';x.fillText('🧂',1148,932+Math.sin(t/10)*3);}
+ // chagra (asset) + parcelas
+ drawAsset('chagra',1280,505,325);
+ plots.forEach(p=>{x.fillStyle='rgba(90,55,25,.85)';x.beginPath();x.ellipse(p.x,p.y+8,25,11,0,0,7);x.fill();
+  x.font='20px serif';x.fillText(p.s?'🌱':'🕳️',p.x-11,p.y+9);});
+ pill(1280,232,'🌱 La chagra');
+ // bohíos y mercado
+ drawAsset('bohio',320,545,225);drawAsset('bohio',590,475,208);drawAsset('bohio',320,965,208);
+ drawAsset('puesto-trueque',900,1015,262);
+ drawAsset('canasta-alimentos',1090,1095,86);
+ pill(900,738,'🧺 Mercado del trueque');
+ // árboles andinos
+ [[122,235,112],[762,200,108],[1052,255,102],[1502,320,112],[122,640,102],[1542,580,108],[622,1095,108],[152,1135,112],[1182,1135,102],[1482,1095,108],[905,635,96],[250,120,96]].forEach(([tx,ty,tw])=>drawAsset('arbol-andino',tx,ty,tw));
+ foods.forEach(f=>{if(f.got)return;x.fillStyle='rgba(255,243,176,.75)';x.beginPath();x.arc(f.x,f.y,17+Math.sin(t/11+f.x)*2,0,7);x.fill();x.font='26px serif';x.fillText(f.e,f.x-13,f.y+8+Math.sin(t/11+f.x)*3);});
+ // NPCs y jugador ordenados por Y
+ const ents=npcs.map(n=>({y:n.y+40,npc:n}));animals.forEach(a=>ents.push({y:a.y+42,animal:a}));ents.push({y:P.y+42,player:true});ents.sort((a,b)=>a.y-b.y);
+ ents.forEach(en=>{
+  if(en.player){const im=AIMG['npc-nino-mensajero'],h=58,w=im&&im.naturalWidth?h*im.naturalWidth/im.naturalHeight:36;
+   const bob=P.moving?Math.abs(Math.sin(t/5))*3.5:Math.sin(t/16)*1;
+   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(P.x+13,P.y+42,16,5,0,0,7);x.fill();
+   if(im&&im.complete&&im.naturalWidth){x.save();x.translate(P.x+13,P.y+42);x.scale(P.face,1);
+    x.imageSmoothingEnabled=true;x.drawImage(im,-w/2,-h-bob,w,h);x.imageSmoothingEnabled=false;x.restore();}
+   pill(P.x+13,P.y+32-h-bob,'🏃 Tú');}
+  else if(en.animal){const a=en.animal,h=a.h,im=AIMG[a.img],w=im&&im.naturalWidth?h*im.naturalWidth/im.naturalHeight:40;
+   const fly=a.fly?-(a.fly+Math.sin(t/9+a.x)*5):0,bob=a.fly?0:Math.sin(t/14+a.x)*1.2;
+   x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(a.x+13,a.y+42,Math.max(12,w/4),5,0,0,7);x.fill();
+   if(im&&im.complete&&im.naturalWidth){x.imageSmoothingEnabled=true;x.drawImage(im,a.x+13-w/2,a.y+42-h+fly+bob,w,h);x.imageSmoothingEnabled=false;}
+   pill(a.x+13,a.y+34-h+fly+bob,'🐾 '+a.name);}
+  else{const n=en.npc,h=64,im=AIMG[n.img],w=im&&im.naturalWidth?h*im.naturalWidth/im.naturalHeight:34;
+   x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(n.x+13,n.y+42,15,5,0,0,7);x.fill();
+   const bob=Math.sin(t/14+n.x)*1.2;
+   if(im&&im.complete&&im.naturalWidth){x.imageSmoothingEnabled=true;x.drawImage(im,n.x+13-w/2,n.y+42-h+bob,w,h);x.imageSmoothingEnabled=false;}
+   else{x.font='30px serif';x.fillText(n.e,n.x-2,n.y+30);}
+   pill(n.x+13,n.y+34-h+bob,n.e+' '+n.name);}});
+ const tg=target();if(tg){const bob=Math.sin(t/8)*4;x.fillStyle='#ffd21f';x.beginPath();x.arc(tg.x+13,tg.y-52+bob,13,0,7);x.fill();x.strokeStyle='#c98a00';x.stroke();x.fillStyle='#7a4d00';x.font='bold 17px system-ui';x.textAlign='center';x.fillText('!',tg.x+13,tg.y-46+bob);x.textAlign='left';}
  x.restore();
  // minimap
- x.fillStyle='rgba(0,0,0,.45)';x.fillRect(386,8,86,64);x.fillStyle='#9fd08a';x.fillRect(389,11,80,58);x.fillStyle='#57b6e8';x.fillRect(448,14,18,14);
- if(tg){x.fillStyle='#ffd21f';x.beginPath();x.arc(389+tg.x/W*80,11+tg.y/H*58,4,0,7);x.fill();}
- x.fillStyle='#fff';x.beginPath();x.arc(389+P.x/W*80,11+P.y/H*58,4,0,7);x.fill();x.strokeStyle='#2e7d4f';x.stroke();}
-hearts();setObj();img.onload=()=>step();if(img.complete)step();
+ const mmx=v=>386+v/W*88,mmy=v=>8+v/H*66;
+ x.fillStyle='rgba(0,0,0,.45)';x.fillRect(383,5,94,72);x.fillStyle='#7fbf5a';x.fillRect(386,8,88,66);
+ x.strokeStyle='#c98d4e';x.lineWidth=3;x.lineCap='round';x.beginPath();
+ x.moveTo(mmx(430),mmy(720));x.lineTo(mmx(760),mmy(560));x.lineTo(mmx(800),mmy(440));
+ x.moveTo(mmx(760),mmy(560));x.lineTo(mmx(1215),mmy(465));
+ x.moveTo(mmx(760),mmy(560));x.lineTo(mmx(1175),mmy(805));
+ x.moveTo(mmx(760),mmy(560));x.lineTo(mmx(935),mmy(1045));
+ x.moveTo(mmx(430),mmy(720));x.lineTo(mmx(855),mmy(1055));x.stroke();
+ x.fillStyle='#35b6d9';x.beginPath();x.ellipse(mmx(1370),mmy(820),10,7,0,0,7);x.fill();
+ x.fillStyle='#a9743a';[[320,545],[590,475],[320,965],[900,1015]].forEach(([mx,my])=>x.fillRect(mmx(mx)-3,mmy(my)-5,6,5));
+ x.strokeStyle='rgba(255,255,255,.65)';x.lineWidth=1.5;x.strokeRect(mmx(camx),mmy(camy),480/W*88,360/H*66);
+ animals.forEach(a=>{x.fillStyle=discovered.has(a.id)?'#8a5a33':'rgba(255,255,255,.85)';x.beginPath();x.arc(mmx(a.x),mmy(a.y),2.6,0,7);x.fill();});
+ if(tg){x.fillStyle='#ffd21f';x.beginPath();x.arc(mmx(tg.x),mmy(tg.y),4,0,7);x.fill();}
+ x.fillStyle='#fff';x.beginPath();x.arc(mmx(P.x),mmy(P.y),4,0,7);x.fill();x.strokeStyle='#2e7d4f';x.lineWidth=1.5;x.stroke();}
+
+hearts();setObj();step();
 </script>
