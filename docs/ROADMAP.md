@@ -1,5 +1,7 @@
 # 🗺️ Roadmap del proyecto — Scrum
 
+> 📋 **Plan completo de desarrollo** (visión, marco educativo colombiano, plantilla estándar por capítulo, equipo, tecnología web→Unreal, fases y presupuesto): [PLAN-COMPLETO.md](PLAN-COMPLETO.md) · Resumen para aliados: [PLAN-RESUMEN.md](PLAN-RESUMEN.md)
+
 ## Visión
 Un juego pixel art 2D por capítulos donde los niños recorren la historia de Colombia jugando: exploran aldeas, cultivan, hacen trueque, responden preguntas y ganan estrellas. 3 vidas por capítulo; si se pierden, se reinicia el capítulo.
 
