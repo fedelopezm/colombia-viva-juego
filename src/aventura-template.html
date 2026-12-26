@@ -29,6 +29,8 @@ button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-
 .menu h2{margin:2px 0 4px;font-size:26px}.menu p{margin:4px 0 12px;font-size:14px}
 .menu .opts{display:grid;gap:9px;max-width:340px;margin:0 auto}.menu button{font-size:16px;padding:13px}
 .menu .start{background:#2e7d4f;color:#fff;border-color:#2e7d4f}
+.menu .savepill{display:inline-block;background:#fff;border:2px dashed #2e7d4f;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;color:#1e5c38}
+.menu .reset{font-size:14px;padding:10px;background:#fff}
 .intro{position:absolute;inset:44px 14px 120px;background:linear-gradient(180deg,rgba(191,230,247,.82),rgba(234,247,220,.88)),var(--esc) center/cover;color:#1c2733;border:3px solid #2e7d4f;border-radius:16px;padding:16px;text-align:center;z-index:7;display:none;overflow:auto}
 .intro h3{margin:0;font-size:15px;color:#2e7d4f;letter-spacing:1px}
 .intro .scene{font-size:84px;line-height:1.25;margin:6px 0;cursor:pointer;transition:transform .15s}
@@ -44,8 +46,10 @@ button:active{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-
 <div class="hud"><span id="lives">❤️❤️❤️</span><span id="obj">📜 Misión: habla con la abuela 👵</span><span><button id="bquests">📜</button> <button id="bgloss">🏆</button> <button id="bpeople">👥</button> <button id="bobjects">🏺</button> <button id="home">🏠</button></span></div>
 <canvas id="c" width="480" height="360"></canvas>
 <div class="panel" id="panel"><h3 id="pt"></h3><img id="pi" alt="" style="display:none;width:100%;max-width:340px;margin:0 auto 10px;border-radius:12px"><canvas id="pc" width="168" height="168" style="display:none;margin:0 auto 10px;image-rendering:pixelated;border-radius:12px"></canvas><p id="pb"></p><div class="acard" id="acard" style="display:none"></div><div class="opts" id="po"></div></div>
-<div class="menu" id="menu"><h2>🇨🇴 Colombia Viva</h2><p><b>Aventura Pixel</b> · Explora el mapa, cumple misiones y desbloquea el glosario</p><div class="opts">
+<div class="menu" id="menu"><h2>Colombia Viva</h2><p><b>Aventura Pixel</b> · Explora el mapa, cumple misiones y desbloquea el glosario</p><div class="opts">
 <button class="start" id="m-start">▶ Comenzar · Capítulo 1</button>
+<div><span class="savepill" id="m-save" style="display:none"></span></div>
+<button class="reset" id="m-reset" style="display:none">🔄 Empezar de nuevo</button>
 <button id="m-intro">📖 Introducción del capítulo</button>
 <button id="m-info">ℹ️ Información del juego</button>
 <button id="m-how">🎮 Cómo jugar e interacciones</button>
@@ -117,10 +121,40 @@ const quiz=[
 function hearts(){document.getElementById('lives').textContent='❤️'.repeat(Math.max(0,lives))||'💔';}
 function setObj(){document.getElementById('obj').textContent=won?'⭐ ¡Capítulo completado!':'📜 '+quests[Math.min(quest,4)].d;}
 function unlock(names){names.forEach(n=>unlocked.add(n));}
-function show(title,body,opts,face,big){paused=true;document.getElementById('acard').style.display='none';document.getElementById('pt').style.display='';document.getElementById('pb').style.display='';document.getElementById('menu').style.display='none';document.getElementById('pc').style.display='none';const pi=document.getElementById('pi');if(face){pi.src=face;pi.style.display='block';pi.style.maxWidth=big?'320px':'168px';pi.style.borderRadius=big?'16px':'50%';pi.style.border='3px solid #2e7d4f';}else pi.style.display='none';const p=document.getElementById('panel');p.style.display='block';p.scrollTop=0;document.getElementById('pt').textContent=title;document.getElementById('pb').textContent=body;const o=document.getElementById('po');o.innerHTML='';(opts||[['Seguir',closePanel]]).forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;o.appendChild(b);});}
+function show(title,body,opts,face,big){paused=true;document.getElementById('acard').style.display='none';document.getElementById('pt').style.display='';document.getElementById('pb').style.display='';document.getElementById('menu').style.display='none';document.getElementById('pc').style.display='none';const pi=document.getElementById('pi');if(face){pi.src=face;pi.style.display='block';pi.style.maxWidth=big?'320px':'168px';pi.style.borderRadius=big?'16px':'50%';pi.style.border='3px solid #2e7d4f';}else pi.style.display='none';const p=document.getElementById('panel');p.style.display='block';p.scrollTop=0;document.getElementById('pt').textContent=title;document.getElementById('pb').textContent=body;const o=document.getElementById('po');o.innerHTML='';(opts||[['Seguir',closePanel]]).forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;o.appendChild(b);});saveGame();}
 function closePanel(){document.getElementById('panel').style.display='none';if(document.getElementById('menu').style.display==='none')paused=false;}
 function completeQuest(msg,face){quest++;setObj();show('🏆 ¡Misión completada!',msg+'\n\nTrofeos: '+'⭐'.repeat(quest)+' · Nuevas palabras en tu glosario 🏆',null,face);}
 function restart(msg){lives=3;quest=0;won=false;hasSalt=false;planted=0;unlocked=new Set();foods.forEach(f=>f.got=false);plots.forEach(p=>p.s=0);P.x=417;P.y=678;hearts();setObj();show('🔄 El capítulo vuelve a comenzar',msg);}
+// Guardado de progreso (localStorage): la aventura sigue donde quedó al cerrar y volver a abrir.
+const SAVE_KEY='colombia-viva-save-v1';let started=false,saveExists=false;
+function saveGame(){if(!started)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,quest:quest,won:won,lives:lives,hasSalt:hasSalt,quizI:quizI,foods:foods.map(f=>f.got?1:0),plots:plots.map(p=>p.s?1:0),unlocked:[...unlocked],discovered:[...discovered],px:Math.round(P.x),py:Math.round(P.y),face:P.face,ts:Date.now()}));saveExists=true;}catch(e){}}
+function loadSave(){let raw=null;try{raw=localStorage.getItem(SAVE_KEY);}catch(e){return;}
+ if(!raw)return;let s=null;try{s=JSON.parse(raw);}catch(e){}
+ if(!s||typeof s!=='object'||s.v!==1){try{localStorage.removeItem(SAVE_KEY);}catch(e){}return;}
+ const num=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,Math.round(v))):d;
+ quest=num(s.quest,0,5,0);won=s.won===true||quest>=5;if(won)quest=5;
+ lives=num(s.lives,1,3,3);hasSalt=s.hasSalt===true;quizI=num(s.quizI,-1,4,-1);
+ if(Array.isArray(s.foods))foods.forEach((f,i)=>f.got=s.foods[i]===1||s.foods[i]===true);
+ if(Array.isArray(s.plots))plots.forEach((p,i)=>p.s=(s.plots[i]===1||s.plots[i]===true)?1:0);
+ planted=plots.filter(p=>p.s).length;
+ unlocked=new Set(Array.isArray(s.unlocked)?s.unlocked.filter(k=>k in glossary):[]);
+ discovered=new Set(Array.isArray(s.discovered)?s.discovered.filter(id=>animals.some(a=>a.id===id)):[]);
+ const px=num(s.px,8,W-34,417),py=num(s.py,8,H-38,678);
+ if(!collide(px,py)){P.x=px;P.y=py;}
+ P.face=s.face===-1?-1:1;
+ saveExists=true;}
+function refreshSaveUI(){const has=saveExists||started;
+ document.getElementById('m-start').textContent=has?'▶ Continuar · Capítulo 1':'▶ Comenzar · Capítulo 1';
+ const pill=document.getElementById('m-save'),rst=document.getElementById('m-reset');
+ pill.style.display=has?'inline-block':'none';rst.style.display=has?'block':'none';
+ if(has)pill.textContent='💾 ⭐ '+Math.min(quest,5)+'/5 misiones · 🐾 '+discovered.size+'/6 animales · 🏆 '+unlocked.size;}
+function wipeSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+ saveExists=false;started=false;lives=3;quest=0;won=false;hasSalt=false;planted=0;quizI=-1;
+ unlocked=new Set();discovered=new Set();foods.forEach(f=>f.got=false);plots.forEach(p=>p.s=0);
+ P.x=417;P.y=678;P.face=1;hearts();setObj();refreshSaveUI();}
+addEventListener('pagehide',saveGame);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();});
+setInterval(()=>{if(started&&!paused)saveGame();},2500);
 
 const characters=[
 {e:'🌱',n:'Los muiscas',art:'muisca',img:'__IMG_muiscas__',era:'Cap. 1 · Altiplano cundiboyacense',bio:'Pueblo indígena de las montañas frías de Cundinamarca y Boyacá. Vivían en bohíos, cultivaban papa y maíz, tejían mantas de algodón y comerciaban con sal de Zipaquirá y Nemocón. Para ellos las lagunas eran sagradas.',dato:'La Balsa Muisca cuenta la ceremonia que dio origen a la leyenda de El Dorado.'},
@@ -201,7 +235,7 @@ function interact(){if(paused)return;
  const an=animals.find(a=>near(a,78));
  if(an){animalCard(an);return;}
  show('💬 Explora el mapa','Sigue el signo ❗ amarillo: marca tu misión actual. Y si ves un 🐾, acércate: es un animal de esta tierra, toca A para conocerlo.');}
-function animalCard(a){const nuevo=!discovered.has(a.id);discovered.add(a.id);paused=true;document.getElementById('menu').style.display='none';
+function animalCard(a){const nuevo=!discovered.has(a.id);discovered.add(a.id);saveGame();paused=true;document.getElementById('menu').style.display='none';
  document.getElementById('pt').style.display='none';document.getElementById('pb').style.display='none';document.getElementById('pi').style.display='none';document.getElementById('pc').style.display='none';document.getElementById('po').innerHTML='';
  const c=document.getElementById('acard');c.style.display='block';
  const chip=(ic,lab,val)=>'<div class="chip"><b>'+ic+' '+lab+'</b>'+val+'</div>';
@@ -262,13 +296,14 @@ function endIntro(){document.getElementById('intro').style.display='none';if(int
 document.getElementById('i-next').onclick=()=>{const n=INTROS[introChapter].slides.length;if(introI<n-1){introI++;renderIntro();}else endIntro();};
 document.getElementById('i-back').onclick=()=>{if(introI>0){introI--;renderIntro();}};
 document.getElementById('i-skip').onclick=endIntro;
-function openMenu(){paused=true;menu.style.display='block';document.getElementById('panel').style.display='none';}
+function openMenu(){paused=true;refreshSaveUI();menu.style.display='block';document.getElementById('panel').style.display='none';}
 document.getElementById('home').onclick=openMenu;
 document.getElementById('bquests').onclick=()=>questLog(false);
 document.getElementById('bgloss').onclick=()=>glossLog(false);
 document.getElementById('bpeople').onclick=()=>gallery('people',false);
 document.getElementById('bobjects').onclick=()=>gallery('objects',false);
-document.getElementById('m-start').onclick=()=>showIntro(1,()=>{paused=false;});
+document.getElementById('m-start').onclick=()=>{if(saveExists||started){started=true;menu.style.display='none';paused=false;saveGame();}else showIntro(1,()=>{started=true;paused=false;saveGame();});};
+document.getElementById('m-reset').onclick=()=>show('🔄 ¿Empezar de nuevo?','Se borra tu aventura guardada (⭐ '+Math.min(quest,5)+'/5 misiones, 🐾 '+discovered.size+'/6 animales) y el Capítulo 1 comienza desde cero.',[['Sí, empezar de nuevo',()=>{wipeSave();showIntro(1,()=>{started=true;paused=false;saveGame();});}],['No, seguir mi aventura',()=>{closePanel();openMenu();}]]);
 document.getElementById('m-intro').onclick=()=>showIntro(1,null);
 document.getElementById('m-quests').onclick=()=>questLog(true);
 document.getElementById('m-gloss').onclick=()=>glossLog(true);
@@ -405,5 +440,5 @@ function draw(){const camx=Math.max(0,Math.min(W-480,P.x-224)),camy=Math.max(0,M
  if(tg){x.fillStyle='#ffd21f';x.beginPath();x.arc(mmx(tg.x),mmy(tg.y),4,0,7);x.fill();}
  x.fillStyle='#fff';x.beginPath();x.arc(mmx(P.x),mmy(P.y),4,0,7);x.fill();x.strokeStyle='#2e7d4f';x.lineWidth=1.5;x.stroke();}
 
-hearts();setObj();step();
+loadSave();refreshSaveUI();hearts();setObj();step();
 </script>
