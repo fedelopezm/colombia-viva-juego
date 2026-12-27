@@ -126,8 +126,9 @@ body {
   async function loadPck() {
     if (!cache.pck) {
       cache.pck = (async () => {
-        const text = await (await origFetch('index.pck.b64')).text();
-        return b64ToBytes(text);
+        const parts = await Promise.all([0,1,2,3,4,5,6,7].map(async (i) =>
+          await (await origFetch('index.pck.gz.b64.' + i)).text()));
+        return pako.ungzip(b64ToBytes(parts.join('')));
       })();
     }
     return cache.pck;
